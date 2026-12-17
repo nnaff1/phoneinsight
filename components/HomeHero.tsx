@@ -1,26 +1,49 @@
 'use client';
 
-import React, { useState } from 'react';
-import { ArrowRight, ArrowLeftRight, Cpu, Camera, Smartphone, Sparkles, Check } from 'lucide-react';
+import React from 'react';
+import { ArrowRight, ArrowLeftRight, Cpu, Camera, Smartphone } from 'lucide-react';
 import { Phone } from '../types/phone';
 import { PHONES } from '../data/phones';
 import { PhoneVisual } from './PhoneVisual';
+import { formatDisplayHeadline } from '../lib/specs';
 
 interface HomeHeroProps {
   featuredPhone: Phone;
+  phoneA: Phone;
+  phoneB: Phone;
+  onChangeCompare: (phoneA: Phone, phoneB: Phone) => void;
   onExplore: (phone: Phone) => void;
   onCompare: (phoneA: Phone, phoneB: Phone) => void;
 }
 
-export function HomeHero({ featuredPhone, onExplore, onCompare }: HomeHeroProps) {
-  const [deviceAId, setDeviceAId] = useState<string>('galaxy-s24-ultra');
-  const [deviceBId, setDeviceBId] = useState<string>('iphone-15-pro-max');
+export function HomeHero({
+  featuredPhone,
+  phoneA,
+  phoneB,
+  onChangeCompare,
+  onExplore,
+  onCompare,
+}: HomeHeroProps) {
+  // The comparison pair is owned by the page (and mirrored in the URL), so a
+  // shared link restores exactly the devices that were selected here.
+  const rival = phoneB.id === featuredPhone.id ? phoneA : phoneB;
 
-  const handleRunAnalysis = () => {
-    const pA = PHONES.find(p => p.id === deviceAId) || PHONES[0];
-    const pB = PHONES.find(p => p.id === deviceBId) || PHONES[1];
-    onCompare(pA, pB);
+  const handleRunAnalysis = () => onCompare(phoneA, phoneB);
+
+  const handleSwap = () => onChangeCompare(phoneB, phoneA);
+
+  const handleSelect = (slot: 'a' | 'b', id: string) => {
+    const next = PHONES.find((phone) => phone.id === id);
+    if (!next) return;
+
+    if (slot === 'a') {
+      if (next.id !== phoneB.id) onChangeCompare(next, phoneB);
+    } else if (next.id !== phoneA.id) {
+      onChangeCompare(phoneA, next);
+    }
   };
+
+  const optionsFor = (other: Phone) => PHONES.filter((phone) => phone.id !== other.id);
 
   return (
     <section className="relative pt-6 pb-12 overflow-hidden">
@@ -32,8 +55,8 @@ export function HomeHero({ featuredPhone, onExplore, onCompare }: HomeHeroProps)
           {/* Left Column: Typography & CTAs */}
           <div className="lg:col-span-5 space-y-6 z-10">
             <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-neutral-500">
-              <span>Spotlight 2024</span>
-              <span className="text-neutral-300">///</span>
+              <span>Spotlight {featuredPhone.releaseYear}</span>
+              <span className="text-neutral-300">{'///'}</span>
               <span className="text-neutral-800 font-semibold">{featuredPhone.materials.split(',')[0]}</span>
             </div>
 
@@ -56,14 +79,11 @@ export function HomeHero({ featuredPhone, onExplore, onCompare }: HomeHeroProps)
               </button>
 
               <button
-                onClick={() => {
-                  const competitor = PHONES.find(p => p.id === 'iphone-15-pro-max') || PHONES[1];
-                  onCompare(featuredPhone, competitor);
-                }}
+                onClick={() => onCompare(featuredPhone, rival)}
                 className="inline-flex items-center gap-2 bg-neutral-100 hover:bg-neutral-200 text-neutral-800 text-xs sm:text-sm font-medium px-5 py-3 rounded-full transition-colors border border-neutral-200"
               >
                 <ArrowLeftRight className="w-3.5 h-3.5" />
-                <span>Vs. iPhone 15 Pro Max</span>
+                <span>Vs. {rival.name}</span>
               </button>
             </div>
 
@@ -76,7 +96,12 @@ export function HomeHero({ featuredPhone, onExplore, onCompare }: HomeHeroProps)
               </div>
               <div>
                 <div className="text-[10px] font-mono text-neutral-400 uppercase">Display</div>
-                <div className="text-xs font-bold text-neutral-900 mt-0.5">{featuredPhone.displaySize} QHD+</div>
+                <div
+                  className="text-xs font-bold text-neutral-900 mt-0.5"
+                  title={featuredPhone.displayResolution}
+                >
+                  {formatDisplayHeadline(featuredPhone)}
+                </div>
                 <div className="text-[11px] text-neutral-500 truncate">{featuredPhone.displayRefresh}</div>
               </div>
               <div>
@@ -127,30 +152,38 @@ export function HomeHero({ featuredPhone, onExplore, onCompare }: HomeHeroProps)
             <div className="flex-1 w-full flex items-center gap-2 px-4 py-1.5">
               <Smartphone className="w-4 h-4 text-neutral-400 shrink-0" />
               <select
-                value={deviceAId}
-                onChange={(e) => setDeviceAId(e.target.value)}
+                value={phoneA.id}
+                onChange={(e) => handleSelect('a', e.target.value)}
+                aria-label="First device to compare"
                 className="w-full bg-transparent text-xs sm:text-sm font-medium text-neutral-900 focus:outline-none cursor-pointer"
               >
-                {PHONES.map(p => (
+                {optionsFor(phoneB).map(p => (
                   <option key={`a-${p.id}`} value={p.id}>{p.name} ({p.brand})</option>
                 ))}
               </select>
             </div>
 
-            {/* Compare Swap Icon */}
-            <div className="w-8 h-8 rounded-full bg-neutral-100 flex items-center justify-center text-neutral-500 shrink-0">
+            {/* Compare Swap Button */}
+            <button
+              type="button"
+              onClick={handleSwap}
+              title="Swap devices"
+              aria-label="Swap devices"
+              className="w-8 h-8 rounded-full bg-neutral-100 hover:bg-neutral-200 flex items-center justify-center text-neutral-500 hover:text-black transition-colors shrink-0 active:scale-95"
+            >
               <ArrowLeftRight className="w-3.5 h-3.5" />
-            </div>
+            </button>
 
             {/* Device 2 Selector */}
             <div className="flex-1 w-full flex items-center gap-2 px-4 py-1.5">
               <Smartphone className="w-4 h-4 text-neutral-400 shrink-0" />
               <select
-                value={deviceBId}
-                onChange={(e) => setDeviceBId(e.target.value)}
+                value={phoneB.id}
+                onChange={(e) => handleSelect('b', e.target.value)}
+                aria-label="Second device to compare"
                 className="w-full bg-transparent text-xs sm:text-sm font-medium text-neutral-900 focus:outline-none cursor-pointer"
               >
-                {PHONES.map(p => (
+                {optionsFor(phoneA).map(p => (
                   <option key={`b-${p.id}`} value={p.id}>{p.name} ({p.brand})</option>
                 ))}
               </select>

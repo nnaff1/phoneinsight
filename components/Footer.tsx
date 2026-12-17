@@ -1,6 +1,22 @@
-import React from 'react';
+'use client';
 
-export function Footer() {
+import React from 'react';
+import { InfoSlug } from './InfoPage';
+
+interface FooterProps {
+  onNavigatePage: (slug: InfoSlug) => void;
+}
+
+const FOOTER_LINKS: { slug: InfoSlug; label: string }[] = [
+  { slug: 'studio', label: 'The Studio' },
+  { slug: 'about', label: 'About' },
+  { slug: 'privacy', label: 'Privacy Protocol' },
+  { slug: 'editorial', label: 'Editorial Guidelines' },
+  { slug: 'concierge', label: 'Concierge' },
+  { slug: 'contact', label: 'Contact' },
+];
+
+export function Footer({ onNavigatePage }: FooterProps) {
   return (
     <footer className="border-t border-neutral-200/80 bg-white py-12 mt-20 text-xs text-neutral-500">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
@@ -13,14 +29,18 @@ export function Footer() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-6 text-neutral-600 font-medium">
-          <a href="#" className="hover:text-black transition-colors">The Studio</a>
-          <a href="#" className="hover:text-black transition-colors">About</a>
-          <a href="#" className="hover:text-black transition-colors">Privacy Protocol</a>
-          <a href="#" className="hover:text-black transition-colors">Editorial Guidelines</a>
-          <a href="#" className="hover:text-black transition-colors">Concierge</a>
-          <a href="#" className="hover:text-black transition-colors">Contact</a>
-        </div>
+        <nav aria-label="Studio information" className="flex flex-wrap items-center gap-6 text-neutral-600 font-medium">
+          {FOOTER_LINKS.map((link) => (
+            <button
+              key={link.slug}
+              type="button"
+              onClick={() => onNavigatePage(link.slug)}
+              className="hover:text-black transition-colors"
+            >
+              {link.label}
+            </button>
+          ))}
+        </nav>
       </div>
     </footer>
   );

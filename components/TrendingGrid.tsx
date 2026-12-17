@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { ArrowRight, Cpu, Layers, Battery, ArrowLeftRight } from 'lucide-react';
+import { ArrowRight, ArrowLeftRight, Check } from 'lucide-react';
 import { Phone } from '../types/phone';
 import { PhoneVisual } from './PhoneVisual';
 
@@ -9,10 +9,11 @@ interface TrendingGridProps {
   phones: Phone[];
   onSelectPhone: (phone: Phone) => void;
   onViewAll: () => void;
-  onCompareWith: (phone: Phone) => void;
+  onToggleCompare: (phone: Phone) => void;
+  compareIds: string[];
 }
 
-export function TrendingGrid({ phones, onSelectPhone, onViewAll, onCompareWith }: TrendingGridProps) {
+export function TrendingGrid({ phones, onSelectPhone, onViewAll, onToggleCompare, compareIds }: TrendingGridProps) {
   // Show 4 trending flagships
   const trendingList = phones.slice(1, 5);
 
@@ -41,7 +42,9 @@ export function TrendingGrid({ phones, onSelectPhone, onViewAll, onCompareWith }
 
         {/* 4-Column Device Grid (Matching Screenshot 1) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {trendingList.map((phone) => (
+          {trendingList.map((phone) => {
+            const isQueued = compareIds.includes(phone.id);
+            return (
             <div
               key={phone.id}
               className="bg-neutral-50/70 hover:bg-white rounded-2xl border border-neutral-200/80 p-5 flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:-translate-y-1 group"
@@ -94,16 +97,24 @@ export function TrendingGrid({ phones, onSelectPhone, onViewAll, onCompareWith }
                     View Specs
                   </button>
                   <button
-                    onClick={() => onCompareWith(phone)}
-                    title="Compare in Arena"
-                    className="w-8 h-8 rounded-xl bg-neutral-200/70 hover:bg-neutral-300 text-neutral-700 flex items-center justify-center transition-colors shrink-0"
+                    type="button"
+                    onClick={() => onToggleCompare(phone)}
+                    title={isQueued ? 'Remove from comparison' : 'Add to comparison'}
+                    aria-pressed={isQueued}
+                    aria-label={isQueued ? `Remove ${phone.name} from comparison` : `Add ${phone.name} to comparison`}
+                    className={`w-8 h-8 rounded-xl flex items-center justify-center transition-colors shrink-0 ${
+                      isQueued
+                        ? 'bg-emerald-500 hover:bg-emerald-400 text-neutral-950'
+                        : 'bg-neutral-200/70 hover:bg-neutral-300 text-neutral-700'
+                    }`}
                   >
-                    <ArrowLeftRight className="w-3.5 h-3.5" />
+                    {isQueued ? <Check className="w-3.5 h-3.5" /> : <ArrowLeftRight className="w-3.5 h-3.5" />}
                   </button>
                 </div>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
 
       </div>

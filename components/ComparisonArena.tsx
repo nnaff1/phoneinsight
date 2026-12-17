@@ -1,39 +1,167 @@
 'use client';
 
-import React, { useState } from 'react';
-import { Check, Trophy, ArrowLeftRight, X, ChevronDown } from 'lucide-react';
+import React from 'react';
+import { Trophy, ArrowLeftRight, ChevronDown } from 'lucide-react';
 import { Phone } from '../types/phone';
 import { PHONES } from '../data/phones';
 import { PhoneVisual } from './PhoneVisual';
+import {
+  Winner,
+  winnerOf,
+  parseBrightnessNits,
+  parseResolutionPixels,
+  parseRefreshHz,
+  parseMaxChargingWatts,
+} from '../lib/specs';
 
 interface ComparisonArenaProps {
-  initialPhoneA?: Phone;
-  initialPhoneB?: Phone;
+  phoneA: Phone;
+  phoneB: Phone;
+  onChangePhones: (phoneA: Phone, phoneB: Phone) => void;
   onSelectPhone: (phone: Phone) => void;
 }
 
-export function ComparisonArena({ initialPhoneA, initialPhoneB, onSelectPhone }: ComparisonArenaProps) {
-  const [deviceAId, setDeviceAId] = useState<string>(initialPhoneA?.id || 'iphone-15-pro-max');
-  const [deviceBId, setDeviceBId] = useState<string>(initialPhoneB?.id || 'galaxy-s24-ultra');
+interface MetricDefinition {
+  key: string;
+  label: string;
+  evaluate: (a: Phone, b: Phone) => Winner;
+}
 
-  const phoneA = PHONES.find(p => p.id === deviceAId) || PHONES[0];
-  const phoneB = PHONES.find(p => p.id === deviceBId) || PHONES[1];
+/** Every objectively comparable spec, used for the verdict summary. */
+const METRICS: MetricDefinition[] = [
+  {
+    key: 'dimensions',
+    label: 'Dimensions',
+    evaluate: (a, b) => winnerOf(a.dimensionDepthMm, b.dimensionDepthMm, false),
+  },
+  {
+    key: 'weight',
+    label: 'Weight',
+    evaluate: (a, b) => winnerOf(a.weightGrams, b.weightGrams, false),
+  },
+  {
+    key: 'resolution',
+    label: 'Display Resolution',
+    evaluate: (a, b) =>
+      winnerOf(parseResolutionPixels(a.displayResolution), parseResolutionPixels(b.displayResolution), true),
+  },
+  {
+    key: 'refresh',
+    label: 'Refresh Rate',
+    evaluate: (a, b) => winnerOf(parseRefreshHz(a.displayRefresh), parseRefreshHz(b.displayRefresh), true),
+  },
+  {
+    key: 'brightness',
+    label: 'Peak Brightness',
+    evaluate: (a, b) =>
+      winnerOf(parseBrightnessNits(a.displayBrightness), parseBrightnessNits(b.displayBrightness), true),
+  },
+  {
+    key: 'ram',
+    label: 'Base RAM',
+    evaluate: (a, b) => winnerOf(a.ramGbs, b.ramGbs, true),
+  },
+  {
+    key: 'camera',
+    label: 'Main Camera',
+    evaluate: (a, b) => winnerOf(a.cameraMegapixels, b.cameraMegapixels, true),
+  },
+  {
+    key: 'battery',
+    label: 'Battery',
+    evaluate: (a, b) => winnerOf(a.batteryCapacity, b.batteryCapacity, true),
+  },
+  {
+    key: 'charging',
+    label: 'Charging',
+    evaluate: (a, b) =>
+      winnerOf(parseMaxChargingWatts(a.chargingSpeed), parseMaxChargingWatts(b.chargingSpeed), true),
+  },
+];
 
-  // Helper logic to determine superior metric (for green highlight)
-  const isALighter = phoneA.weightGrams < phoneB.weightGrams;
-  const isBLighter = phoneB.weightGrams < phoneA.weightGrams;
+type RowChip = 'pill' | 'chip' | 'plain';
 
-  const isAThinner = phoneA.dimensionDepthMm < phoneB.dimensionDepthMm;
-  const isBThinner = phoneB.dimensionDepthMm < phoneA.dimensionDepthMm;
+function valueClass(chip: RowChip, highlighted: boolean): string {
+  if (highlighted) {
+    return 'inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 font-semibold border border-emerald-200';
+  }
+  if (chip === 'plain') return 'inline-block';
+  if (chip === 'chip') return 'inline-block px-3 py-1 rounded-full bg-neutral-100 font-mono';
+  return 'inline-block px-3 py-1 rounded-full bg-neutral-50 text-neutral-700';
+}
 
-  const isABiggerBattery = phoneA.batteryCapacity > phoneB.batteryCapacity;
-  const isBBiggerBattery = phoneB.batteryCapacity > phoneA.batteryCapacity;
+interface SpecRowProps {
+  label: string;
+  a: React.ReactNode;
+  b: React.ReactNode;
+  winner?: Winner;
+  chip?: RowChip;
+}
 
-  const isAHigherMegapixels = phoneA.cameraMegapixels > phoneB.cameraMegapixels;
-  const isBHigherMegapixels = phoneB.cameraMegapixels > phoneA.cameraMegapixels;
+/** One head-to-head row. Only the objectively better side is highlighted. */
+function SpecRow({ label, a, b, winner, chip = 'pill' }: SpecRowProps) {
+  const aWins = winner === 'a';
+  const bWins = winner === 'b';
 
-  const isAMoreRam = phoneA.ramGbs > phoneB.ramGbs;
-  const isBMoreRam = phoneB.ramGbs > phoneA.ramGbs;
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-12 items-center text-xs py-3 border-b border-neutral-200/80 gap-2">
+      <div className="md:col-span-5 text-center md:text-right font-medium text-neutral-900">
+        <span className={valueClass(chip, aWins)}>
+          {a}
+          {aWins && <Trophy className="w-3 h-3 inline ml-1.5 text-emerald-600" aria-label="Winner" />}
+        </span>
+      </div>
+      <div className="md:col-span-2 text-center font-mono text-[10px] uppercase text-neutral-400 tracking-wider">
+        {label}
+      </div>
+      <div className="md:col-span-5 text-center md:text-left font-medium text-neutral-900">
+        <span className={valueClass(chip, bWins)}>
+          {bWins && <Trophy className="w-3 h-3 inline mr-1.5 text-emerald-600" aria-label="Winner" />}
+          {b}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function CategoryBadge({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex justify-center">
+      <span className="bg-black text-white text-[11px] font-mono tracking-widest font-bold uppercase px-6 py-1.5 rounded-full shadow-sm">
+        {children}
+      </span>
+    </div>
+  );
+}
+
+export function ComparisonArena({ phoneA, phoneB, onChangePhones, onSelectPhone }: ComparisonArenaProps) {
+  // The parent owns the pair (it lives in the URL), so the cards can never
+  // drift out of sync when the props change while the component is mounted.
+  const results = METRICS.map((metric) => ({ ...metric, winner: metric.evaluate(phoneA, phoneB) }));
+  const winnerFor = (key: string): Winner =>
+    results.find((result) => result.key === key)?.winner ?? 'tie';
+
+  const winsA = results.filter((result) => result.winner === 'a').length;
+  const winsB = results.filter((result) => result.winner === 'b').length;
+  const ties = results.length - winsA - winsB;
+  const leader = winsA === winsB ? null : winsA > winsB ? phoneA : phoneB;
+  const categoriesWonBy = (side: Winner) =>
+    results.filter((result) => result.winner === side).map((result) => result.label);
+
+  const handleSwap = () => onChangePhones(phoneB, phoneA);
+
+  const handleSelect = (slot: 'a' | 'b', id: string) => {
+    const next = PHONES.find((phone) => phone.id === id);
+    if (!next) return;
+
+    if (slot === 'a') {
+      if (next.id !== phoneB.id) onChangePhones(next, phoneB);
+    } else if (next.id !== phoneA.id) {
+      onChangePhones(phoneA, next);
+    }
+  };
+
+  const optionsFor = (other: Phone) => PHONES.filter((phone) => phone.id !== other.id);
 
   return (
     <div className="w-full pb-20 animate-in fade-in duration-300">
@@ -54,8 +182,22 @@ export function ComparisonArena({ initialPhoneA, initialPhoneB, onSelectPhone }:
       {/* Main Comparison Sheet */}
       <div className="max-w-5xl mx-auto px-4 sm:px-6 -mt-10 relative z-20">
         
+        {/* Swap control: one explicit action that really exchanges both slots */}
+        <div className="flex justify-center mb-4">
+          <button
+            type="button"
+            onClick={handleSwap}
+            title="Swap devices"
+            aria-label="Swap devices"
+            className="inline-flex items-center gap-2 bg-white hover:bg-neutral-100 border border-neutral-200 text-neutral-700 text-xs font-semibold px-4 py-2 rounded-full shadow-sm transition-colors active:scale-95"
+          >
+            <ArrowLeftRight className="w-3.5 h-3.5" />
+            <span>Swap devices</span>
+          </button>
+        </div>
+
         {/* Device Cards & Middle VS Badge */}
-        <div className="relative grid grid-cols-1 md:grid-cols-2 gap-8 items-start mb-12">
+        <div className="relative grid grid-cols-1 md:grid-cols-2 gap-8 items-start mb-8">
           
           {/* Middle VS Badge */}
           <div className="hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-neutral-900 border-2 border-white shadow-xl items-center justify-center text-white font-black text-xs">
@@ -66,30 +208,20 @@ export function ComparisonArena({ initialPhoneA, initialPhoneB, onSelectPhone }:
           <div className="bg-white rounded-3xl p-6 border border-neutral-200 shadow-lg relative flex flex-col items-center text-center">
             
             {/* Device Selector Header */}
-            <div className="w-full flex items-center justify-between mb-4">
-              <div className="relative flex-1 pr-2">
+            <div className="w-full mb-4">
+              <div className="relative">
                 <select
-                  value={deviceAId}
-                  onChange={(e) => setDeviceAId(e.target.value)}
+                  value={phoneA.id}
+                  onChange={(e) => handleSelect('a', e.target.value)}
+                  aria-label="Device A"
                   className="w-full bg-neutral-50 hover:bg-neutral-100 border border-neutral-200 text-xs font-semibold text-neutral-900 rounded-full px-4 py-2 focus:outline-none appearance-none cursor-pointer pr-8 truncate"
                 >
-                  {PHONES.map(p => (
+                  {optionsFor(phoneB).map(p => (
                     <option key={`arena-a-${p.id}`} value={p.id}>{p.name} ({p.brand})</option>
                   ))}
                 </select>
-                <ChevronDown className="w-3.5 h-3.5 text-neutral-500 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <ChevronDown className="w-3.5 h-3.5 text-neutral-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               </div>
-
-              <button
-                onClick={() => {
-                  const nextPhone = PHONES.find(p => p.id !== deviceAId && p.id !== deviceBId) || PHONES[2];
-                  setDeviceAId(nextPhone.id);
-                }}
-                title="Swap device"
-                className="w-7 h-7 rounded-full bg-neutral-100 hover:bg-neutral-200 flex items-center justify-center text-neutral-500 hover:text-black transition-colors"
-              >
-                <X className="w-3.5 h-3.5" />
-              </button>
             </div>
 
             {/* Visual Render */}
@@ -119,30 +251,20 @@ export function ComparisonArena({ initialPhoneA, initialPhoneB, onSelectPhone }:
           <div className="bg-white rounded-3xl p-6 border border-neutral-200 shadow-lg relative flex flex-col items-center text-center">
             
             {/* Device Selector Header */}
-            <div className="w-full flex items-center justify-between mb-4">
-              <div className="relative flex-1 pr-2">
+            <div className="w-full mb-4">
+              <div className="relative">
                 <select
-                  value={deviceBId}
-                  onChange={(e) => setDeviceBId(e.target.value)}
+                  value={phoneB.id}
+                  onChange={(e) => handleSelect('b', e.target.value)}
+                  aria-label="Device B"
                   className="w-full bg-neutral-50 hover:bg-neutral-100 border border-neutral-200 text-xs font-semibold text-neutral-900 rounded-full px-4 py-2 focus:outline-none appearance-none cursor-pointer pr-8 truncate"
                 >
-                  {PHONES.map(p => (
+                  {optionsFor(phoneA).map(p => (
                     <option key={`arena-b-${p.id}`} value={p.id}>{p.name} ({p.brand})</option>
                   ))}
                 </select>
-                <ChevronDown className="w-3.5 h-3.5 text-neutral-500 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <ChevronDown className="w-3.5 h-3.5 text-neutral-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               </div>
-
-              <button
-                onClick={() => {
-                  const nextPhone = PHONES.find(p => p.id !== deviceBId && p.id !== deviceAId) || PHONES[0];
-                  setDeviceBId(nextPhone.id);
-                }}
-                title="Swap device"
-                className="w-7 h-7 rounded-full bg-neutral-100 hover:bg-neutral-200 flex items-center justify-center text-neutral-500 hover:text-black transition-colors"
-              >
-                <X className="w-3.5 h-3.5" />
-              </button>
             </div>
 
             {/* Visual Render */}
@@ -170,209 +292,200 @@ export function ComparisonArena({ initialPhoneA, initialPhoneB, onSelectPhone }:
 
         </div>
 
+        {/* Verdict: the summary that was missing from the arena */}
+        <div className="mb-12 rounded-3xl border border-neutral-200 bg-white shadow-lg p-6 sm:p-8">
+          <div className="flex items-center justify-center gap-2 text-[11px] font-mono uppercase tracking-widest text-neutral-500">
+            <Trophy className="w-3.5 h-3.5 text-emerald-600" />
+            Head-to-Head Verdict
+          </div>
+
+          <div className="mt-5 grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-center gap-4">
+            <div
+              className={`rounded-2xl border px-4 py-4 text-center ${
+                leader?.id === phoneA.id ? 'border-emerald-200 bg-emerald-50' : 'border-neutral-200 bg-neutral-50'
+              }`}
+            >
+              <div className="text-xs font-semibold text-neutral-700 truncate">{phoneA.name}</div>
+              <div className="text-3xl font-black text-neutral-900 mt-1">{winsA}</div>
+              <div className="text-[10px] font-mono uppercase tracking-wider text-neutral-400">Categories won</div>
+            </div>
+
+            <div className="text-center text-[10px] font-mono uppercase tracking-widest text-neutral-400">vs</div>
+
+            <div
+              className={`rounded-2xl border px-4 py-4 text-center ${
+                leader?.id === phoneB.id ? 'border-emerald-200 bg-emerald-50' : 'border-neutral-200 bg-neutral-50'
+              }`}
+            >
+              <div className="text-xs font-semibold text-neutral-700 truncate">{phoneB.name}</div>
+              <div className="text-3xl font-black text-neutral-900 mt-1">{winsB}</div>
+              <div className="text-[10px] font-mono uppercase tracking-wider text-neutral-400">Categories won</div>
+            </div>
+          </div>
+
+          <p className="mt-4 text-center text-sm text-neutral-700">
+            {leader ? (
+              <>
+                <span className="font-semibold text-neutral-900">{leader.name}</span> takes the arena, winning{' '}
+                {Math.max(winsA, winsB)} of {results.length} comparable specs
+                {ties > 0 ? ` (${ties} tied)` : ''}.
+              </>
+            ) : (
+              <>
+                Dead heat: both devices win {winsA} of {results.length} comparable specs
+                {ties > 0 ? `, with ${ties} tied` : ''}.
+              </>
+            )}
+          </p>
+
+          <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-neutral-100 text-xs">
+            {[
+              { phone: phoneA, side: 'a' as Winner },
+              { phone: phoneB, side: 'b' as Winner },
+            ].map(({ phone, side }) => {
+              const categories = categoriesWonBy(side);
+              return (
+                <div key={`verdict-${side}`}>
+                  <div className="font-mono text-[10px] uppercase tracking-wider text-neutral-400 mb-1.5">
+                    {phone.name} wins
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {categories.length > 0 ? (
+                      categories.map((category) => (
+                        <span
+                          key={`verdict-${side}-${category}`}
+                          className="bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-full px-2.5 py-0.5 text-[11px] font-medium"
+                        >
+                          {category}
+                        </span>
+                      ))
+                    ) : (
+                      <span className="text-neutral-400">None</span>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
         {/* Head-to-Head Specification Comparison Rows (Screenshot 3 Style) */}
         <div className="space-y-8">
           
           {/* CATEGORY: DESIGN & BUILD */}
           <div className="space-y-3">
-            <div className="flex justify-center">
-              <span className="bg-black text-white text-[11px] font-mono tracking-widest font-bold uppercase px-6 py-1.5 rounded-full shadow-sm">
-                DESIGN & BUILD
-              </span>
-            </div>
+            <CategoryBadge>DESIGN &amp; BUILD</CategoryBadge>
 
-            {/* Row: Dimensions */}
-            <div className="grid grid-cols-1 md:grid-cols-12 items-center text-xs py-3 border-b border-neutral-200/80 gap-2">
-              <div className="md:col-span-5 text-center md:text-right font-medium text-neutral-900">
-                <span className={`inline-block px-3 py-1 rounded-full ${isAThinner ? 'bg-emerald-50 text-emerald-800 font-semibold border border-emerald-200' : ''}`}>
-                  {phoneA.dimensions}
-                  {isAThinner && <Trophy className="w-3 h-3 inline ml-1.5 text-emerald-600" />}
-                </span>
-              </div>
-              <div className="md:col-span-2 text-center font-mono text-[10px] uppercase text-neutral-400 tracking-wider">
-                DIMENSIONS
-              </div>
-              <div className="md:col-span-5 text-center md:text-left font-medium text-neutral-900">
-                <span className={`inline-block px-3 py-1 rounded-full ${isBThinner ? 'bg-emerald-50 text-emerald-800 font-semibold border border-emerald-200' : ''}`}>
-                  {isBThinner && <Trophy className="w-3 h-3 inline mr-1.5 text-emerald-600" />}
-                  {phoneB.dimensions}
-                </span>
-              </div>
-            </div>
+            <SpecRow
+              label="DIMENSIONS"
+              a={phoneA.dimensions}
+              b={phoneB.dimensions}
+              winner={winnerFor('dimensions')}
+            />
 
-            {/* Row: Weight */}
-            <div className="grid grid-cols-1 md:grid-cols-12 items-center text-xs py-3 border-b border-neutral-200/80 gap-2">
-              <div className="md:col-span-5 text-center md:text-right font-medium text-neutral-900">
-                <span className={`inline-block px-3 py-1 rounded-full ${isALighter ? 'bg-emerald-50 text-emerald-800 font-semibold border border-emerald-200' : ''}`}>
-                  {phoneA.weightGrams} g
-                  {isALighter && <Trophy className="w-3 h-3 inline ml-1.5 text-emerald-600" />}
-                </span>
-              </div>
-              <div className="md:col-span-2 text-center font-mono text-[10px] uppercase text-neutral-400 tracking-wider">
-                WEIGHT
-              </div>
-              <div className="md:col-span-5 text-center md:text-left font-medium text-neutral-900">
-                <span className={`inline-block px-3 py-1 rounded-full ${isBLighter ? 'bg-emerald-50 text-emerald-800 font-semibold border border-emerald-200' : ''}`}>
-                  {isBLighter && <Trophy className="w-3 h-3 inline mr-1.5 text-emerald-600" />}
-                  {phoneB.weightGrams} g
-                </span>
-              </div>
-            </div>
+            <SpecRow
+              label="WEIGHT"
+              a={`${phoneA.weightGrams} g`}
+              b={`${phoneB.weightGrams} g`}
+              winner={winnerFor('weight')}
+            />
 
-            {/* Row: Materials */}
-            <div className="grid grid-cols-1 md:grid-cols-12 items-center text-xs py-3 border-b border-neutral-200/80 gap-2">
-              <div className="md:col-span-5 text-center md:text-right text-neutral-700 px-2">
-                {phoneA.materials}
-              </div>
-              <div className="md:col-span-2 text-center font-mono text-[10px] uppercase text-neutral-400 tracking-wider">
-                CHASSIS & GLASS
-              </div>
-              <div className="md:col-span-5 text-center md:text-left text-neutral-700 px-2">
-                {phoneB.materials}
-              </div>
-            </div>
+            <SpecRow
+              label="CHASSIS & GLASS"
+              a={phoneA.materials}
+              b={phoneB.materials}
+              chip="plain"
+            />
           </div>
 
           {/* CATEGORY: DISPLAY */}
           <div className="space-y-3 pt-4">
-            <div className="flex justify-center">
-              <span className="bg-black text-white text-[11px] font-mono tracking-widest font-bold uppercase px-6 py-1.5 rounded-full shadow-sm">
-                DISPLAY
-              </span>
-            </div>
+            <CategoryBadge>DISPLAY</CategoryBadge>
 
-            {/* Row: Type */}
-            <div className="grid grid-cols-1 md:grid-cols-12 items-center text-xs py-3 border-b border-neutral-200/80 gap-2">
-              <div className="md:col-span-5 text-center md:text-right font-medium text-neutral-900">
-                <span className="inline-block px-3 py-1 bg-emerald-50/50 text-emerald-900 rounded-full">
-                  {phoneA.displayType}
-                </span>
-              </div>
-              <div className="md:col-span-2 text-center font-mono text-[10px] uppercase text-neutral-400 tracking-wider">
-                PANEL TYPE
-              </div>
-              <div className="md:col-span-5 text-center md:text-left font-medium text-neutral-900">
-                <span className="inline-block px-3 py-1 bg-emerald-50/50 text-emerald-900 rounded-full">
-                  {phoneB.displayType}
-                </span>
-              </div>
-            </div>
+            {/* Panel type has no objective winner, so it is never highlighted. */}
+            <SpecRow
+              label="PANEL TYPE"
+              a={phoneA.displayType}
+              b={phoneB.displayType}
+            />
 
-            {/* Row: Resolution */}
-            <div className="grid grid-cols-1 md:grid-cols-12 items-center text-xs py-3 border-b border-neutral-200/80 gap-2">
-              <div className="md:col-span-5 text-center md:text-right font-medium text-neutral-900">
-                <span className="inline-block px-3 py-1">
-                  {phoneA.displayResolution}
-                </span>
-              </div>
-              <div className="md:col-span-2 text-center font-mono text-[10px] uppercase text-neutral-400 tracking-wider">
-                RESOLUTION
-              </div>
-              <div className="md:col-span-5 text-center md:text-left font-medium text-neutral-900">
-                <span className="inline-block px-3 py-1">
-                  {phoneB.displayResolution}
-                </span>
-              </div>
-            </div>
+            <SpecRow
+              label="RESOLUTION"
+              a={phoneA.displayResolution}
+              b={phoneB.displayResolution}
+              winner={winnerFor('resolution')}
+            />
 
-            {/* Row: Peak Brightness */}
-            <div className="grid grid-cols-1 md:grid-cols-12 items-center text-xs py-3 border-b border-neutral-200/80 gap-2">
-              <div className="md:col-span-5 text-center md:text-right font-medium text-neutral-900">
-                {phoneA.displayBrightness}
-              </div>
-              <div className="md:col-span-2 text-center font-mono text-[10px] uppercase text-neutral-400 tracking-wider">
-                PEAK BRIGHTNESS
-              </div>
-              <div className="md:col-span-5 text-center md:text-left font-medium text-neutral-900">
-                {phoneB.displayBrightness}
-              </div>
-            </div>
+            <SpecRow
+              label="REFRESH RATE"
+              a={phoneA.displayRefresh}
+              b={phoneB.displayRefresh}
+              winner={winnerFor('refresh')}
+            />
+
+            <SpecRow
+              label="PEAK BRIGHTNESS"
+              a={phoneA.displayBrightness}
+              b={phoneB.displayBrightness}
+              winner={winnerFor('brightness')}
+            />
           </div>
 
           {/* CATEGORY: PERFORMANCE */}
           <div className="space-y-3 pt-4">
-            <div className="flex justify-center">
-              <span className="bg-black text-white text-[11px] font-mono tracking-widest font-bold uppercase px-6 py-1.5 rounded-full shadow-sm">
-                PERFORMANCE
-              </span>
-            </div>
+            <CategoryBadge>PERFORMANCE</CategoryBadge>
 
-            {/* Row: Chipset */}
-            <div className="grid grid-cols-1 md:grid-cols-12 items-center text-xs py-3 border-b border-neutral-200/80 gap-2">
-              <div className="md:col-span-5 text-center md:text-right font-medium text-neutral-900">
-                <span className="inline-block px-3 py-1 bg-neutral-100 rounded-full font-mono">
-                  {phoneA.chipset} ({phoneA.chipsetArch})
-                </span>
-              </div>
-              <div className="md:col-span-2 text-center font-mono text-[10px] uppercase text-neutral-400 tracking-wider">
-                CHIPSET
-              </div>
-              <div className="md:col-span-5 text-center md:text-left font-medium text-neutral-900">
-                <span className="inline-block px-3 py-1 bg-neutral-100 rounded-full font-mono">
-                  {phoneB.chipset} ({phoneB.chipsetArch})
-                </span>
-              </div>
-            </div>
+            <SpecRow
+              label="CHIPSET"
+              a={`${phoneA.chipset} (${phoneA.chipsetArch})`}
+              b={`${phoneB.chipset} (${phoneB.chipsetArch})`}
+              chip="chip"
+            />
 
-            {/* Row: Base RAM */}
-            <div className="grid grid-cols-1 md:grid-cols-12 items-center text-xs py-3 border-b border-neutral-200/80 gap-2">
-              <div className="md:col-span-5 text-center md:text-right font-medium text-neutral-900">
-                <span className={`inline-block px-3 py-1 rounded-full ${isAMoreRam ? 'bg-emerald-50 text-emerald-800 font-semibold border border-emerald-200' : ''}`}>
-                  {phoneA.baseRam}
-                  {isAMoreRam && <Trophy className="w-3 h-3 inline ml-1.5 text-emerald-600" />}
-                </span>
-              </div>
-              <div className="md:col-span-2 text-center font-mono text-[10px] uppercase text-neutral-400 tracking-wider">
-                BASE RAM
-              </div>
-              <div className="md:col-span-5 text-center md:text-left font-medium text-neutral-900">
-                <span className={`inline-block px-3 py-1 rounded-full ${isBMoreRam ? 'bg-emerald-50 text-emerald-800 font-semibold border border-emerald-200' : ''}`}>
-                  {isBMoreRam && <Trophy className="w-3 h-3 inline mr-1.5 text-emerald-600" />}
-                  {phoneB.baseRam}
-                </span>
-              </div>
-            </div>
+            <SpecRow
+              label="BASE RAM"
+              a={phoneA.baseRam}
+              b={phoneB.baseRam}
+              winner={winnerFor('ram')}
+            />
+          </div>
+
+          {/* CATEGORY: CAMERA */}
+          <div className="space-y-3 pt-4">
+            <CategoryBadge>CAMERA</CategoryBadge>
+
+            <SpecRow
+              label="MAIN SENSOR"
+              a={phoneA.cameraMainSensor}
+              b={phoneB.cameraMainSensor}
+              chip="chip"
+            />
+
+            <SpecRow
+              label="MEGAPIXELS"
+              a={`${phoneA.cameraMegapixels} MP`}
+              b={`${phoneB.cameraMegapixels} MP`}
+              winner={winnerFor('camera')}
+            />
           </div>
 
           {/* CATEGORY: BATTERY & CHARGING */}
           <div className="space-y-3 pt-4">
-            <div className="flex justify-center">
-              <span className="bg-black text-white text-[11px] font-mono tracking-widest font-bold uppercase px-6 py-1.5 rounded-full shadow-sm">
-                ENDURANCE & CHARGE
-              </span>
-            </div>
+            <CategoryBadge>ENDURANCE &amp; CHARGE</CategoryBadge>
 
-            {/* Row: Battery Capacity */}
-            <div className="grid grid-cols-1 md:grid-cols-12 items-center text-xs py-3 border-b border-neutral-200/80 gap-2">
-              <div className="md:col-span-5 text-center md:text-right font-medium text-neutral-900">
-                <span className={`inline-block px-3 py-1 rounded-full ${isABiggerBattery ? 'bg-emerald-50 text-emerald-800 font-semibold border border-emerald-200' : ''}`}>
-                  {phoneA.batteryCapacity} mAh
-                  {isABiggerBattery && <Trophy className="w-3 h-3 inline ml-1.5 text-emerald-600" />}
-                </span>
-              </div>
-              <div className="md:col-span-2 text-center font-mono text-[10px] uppercase text-neutral-400 tracking-wider">
-                BATTERY
-              </div>
-              <div className="md:col-span-5 text-center md:text-left font-medium text-neutral-900">
-                <span className={`inline-block px-3 py-1 rounded-full ${isBBiggerBattery ? 'bg-emerald-50 text-emerald-800 font-semibold border border-emerald-200' : ''}`}>
-                  {isBBiggerBattery && <Trophy className="w-3 h-3 inline mr-1.5 text-emerald-600" />}
-                  {phoneB.batteryCapacity} mAh
-                </span>
-              </div>
-            </div>
+            <SpecRow
+              label="BATTERY"
+              a={`${phoneA.batteryCapacity} mAh`}
+              b={`${phoneB.batteryCapacity} mAh`}
+              winner={winnerFor('battery')}
+            />
 
-            {/* Row: Charging Speed */}
-            <div className="grid grid-cols-1 md:grid-cols-12 items-center text-xs py-3 border-b border-neutral-200/80 gap-2">
-              <div className="md:col-span-5 text-center md:text-right font-medium text-neutral-900">
-                {phoneA.chargingSpeed}
-              </div>
-              <div className="md:col-span-2 text-center font-mono text-[10px] uppercase text-neutral-400 tracking-wider">
-                CHARGING
-              </div>
-              <div className="md:col-span-5 text-center md:text-left font-medium text-neutral-900">
-                {phoneB.chargingSpeed}
-              </div>
-            </div>
+            <SpecRow
+              label="CHARGING"
+              a={phoneA.chargingSpeed}
+              b={phoneB.chargingSpeed}
+              winner={winnerFor('charging')}
+            />
           </div>
 
         </div>

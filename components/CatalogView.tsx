@@ -1,17 +1,18 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import { SlidersHorizontal, ArrowLeftRight, ChevronDown, X, ArrowRight, ArrowLeft } from 'lucide-react';
+import { ArrowLeftRight, ChevronDown, X, ArrowRight, ArrowLeft, Check } from 'lucide-react';
 import { Phone } from '../types/phone';
 import { PhoneVisual } from './PhoneVisual';
 
 interface CatalogViewProps {
   phones: Phone[];
   onSelectPhone: (phone: Phone) => void;
-  onComparePhone: (phone: Phone) => void;
+  onToggleCompare: (phone: Phone) => void;
+  compareIds: string[];
 }
 
-export function CatalogView({ phones, onSelectPhone, onComparePhone }: CatalogViewProps) {
+export function CatalogView({ phones, onSelectPhone, onToggleCompare, compareIds }: CatalogViewProps) {
   const [selectedBrand, setSelectedBrand] = useState<string>('All');
   const [selectedPriceRange, setSelectedPriceRange] = useState<string>('All');
   const [selectedRam, setSelectedRam] = useState<string>('All');
@@ -154,7 +155,7 @@ export function CatalogView({ phones, onSelectPhone, onComparePhone }: CatalogVi
             <div className="relative">
               <select
                 value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as any)}
+                onChange={(e) => setSortBy(e.target.value as 'latest' | 'price-asc' | 'price-desc')}
                 className="bg-white hover:bg-neutral-50 border border-neutral-200 text-xs font-semibold text-neutral-800 rounded-full pl-4 pr-8 py-2 focus:outline-none appearance-none cursor-pointer"
               >
                 <option value="latest">Latest Releases</option>
@@ -230,11 +231,22 @@ export function CatalogView({ phones, onSelectPhone, onComparePhone }: CatalogVi
 
                 <div className="flex items-center gap-2">
                   <button
-                    onClick={() => onComparePhone(phone)}
-                    title="Compare in Arena"
-                    className="w-10 h-10 rounded-full border border-neutral-200 hover:border-black text-neutral-700 hover:text-black flex items-center justify-center transition-colors"
+                    type="button"
+                    onClick={() => onToggleCompare(phone)}
+                    title={compareIds.includes(phone.id) ? 'Remove from comparison' : 'Add to comparison'}
+                    aria-pressed={compareIds.includes(phone.id)}
+                    aria-label={compareIds.includes(phone.id) ? `Remove ${phone.name} from comparison` : `Add ${phone.name} to comparison`}
+                    className={`w-10 h-10 rounded-full border flex items-center justify-center transition-colors ${
+                      compareIds.includes(phone.id)
+                        ? 'border-emerald-500 bg-emerald-500 text-neutral-950 hover:bg-emerald-400'
+                        : 'border-neutral-200 hover:border-black text-neutral-700 hover:text-black'
+                    }`}
                   >
-                    <ArrowLeftRight className="w-4 h-4" />
+                    {compareIds.includes(phone.id) ? (
+                      <Check className="w-4 h-4" />
+                    ) : (
+                      <ArrowLeftRight className="w-4 h-4" />
+                    )}
                   </button>
                   <button
                     onClick={() => onSelectPhone(phone)}
