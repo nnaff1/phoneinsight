@@ -1,11 +1,6 @@
-'use client';
-
 import React from 'react';
-import { InfoSlug } from './InfoPage';
-
-interface FooterProps {
-  onNavigatePage: (slug: InfoSlug) => void;
-}
+import Link from 'next/link';
+import { InfoSlug } from '../lib/info';
 
 const FOOTER_LINKS: { slug: InfoSlug; label: string }[] = [
   { slug: 'studio', label: 'The Studio' },
@@ -16,31 +11,40 @@ const FOOTER_LINKS: { slug: InfoSlug; label: string }[] = [
   { slug: 'contact', label: 'Contact' },
 ];
 
-export function Footer({ onNavigatePage }: FooterProps) {
+export function Footer() {
   return (
-    <footer className="border-t border-neutral-200/80 bg-white py-12 mt-20 text-xs text-neutral-500">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
-        <div>
-          <div className="flex items-center gap-1 text-base font-black tracking-tight text-neutral-900 mb-1">
-            TechDB<span className="text-emerald-500">.</span>
-          </div>
-          <p className="text-neutral-500 text-xs">
-            © {new Date().getFullYear()} TechDB. Precision Specifications. Curating the finest in modern mobile technology.
+    <footer className="border-t border-neutral-200/90 bg-white/60 mt-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
+        <div className="max-w-xs">
+          <Link
+            href="/"
+            className="inline-flex items-baseline text-lg font-semibold tracking-[-0.03em] text-neutral-950"
+          >
+            TechDB<span className="text-emerald-600">.</span>
+          </Link>
+          <p className="mt-2 text-[13px] leading-relaxed text-neutral-500">
+            Independent smartphone specifications and head-to-head comparisons.
           </p>
         </div>
 
-        <nav aria-label="Studio information" className="flex flex-wrap items-center gap-6 text-neutral-600 font-medium">
+        <nav aria-label="Studio information" className="grid grid-cols-2 gap-x-8 gap-y-2.5 text-[13px] sm:flex sm:flex-wrap sm:items-center sm:gap-x-6">
           {FOOTER_LINKS.map((link) => (
-            <button
+            <Link
               key={link.slug}
-              type="button"
-              onClick={() => onNavigatePage(link.slug)}
-              className="hover:text-black transition-colors"
+              href={`/info/${link.slug}`}
+              className="text-neutral-500 hover:text-neutral-950 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 rounded-sm"
             >
               {link.label}
-            </button>
+            </Link>
           ))}
         </nav>
+      </div>
+
+      <div className="border-t border-neutral-200/70">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] font-mono uppercase tracking-[0.12em] text-neutral-400">
+          <span>© {new Date().getFullYear()} TechDB. Reference data, not a storefront.</span>
+          <span>USD reference pricing</span>
+        </div>
       </div>
     </footer>
   );

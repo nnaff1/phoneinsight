@@ -37,6 +37,15 @@ export function parseMaxChargingWatts(value: string): number | null {
   return watts.length > 0 ? Math.max(...watts) : null;
 }
 
+/** Formats a USD price for the UI, e.g. 1299 -> "$1,299". */
+export function formatPrice(usd: number): string {
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    maximumFractionDigits: 0,
+  }).format(usd);
+}
+
 /** Derives a human-readable resolution class from the raw resolution string. */
 export function resolutionTier(resolution: string): string | null {
   const match = resolution.match(/(\d{3,4})\s*[x×]\s*(\d{3,4})/i);

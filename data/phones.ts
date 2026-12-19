@@ -9,7 +9,6 @@ export const PHONES: Phone[] = [
     releaseDate: 'Jan 2024',
     releaseYear: 2024,
     price: 1299,
-    priceFormatted: '$1,299',
     statusTag: 'FLAGSHIP',
     condition: 'Pristine (New)',
     chipset: 'Snapdragon 8 Gen 3 for Galaxy',
@@ -40,15 +39,11 @@ export const PHONES: Phone[] = [
     osUpdates: '7 Years OS & Security Upgrades',
     specialFeature: 'Built-in S-Pen, Anti-Reflective Gorilla Armor, Galaxy AI',
     finishes: [
-      { name: 'Titanium Gray', hex: '#8b8b8b', image: '/phones/s24u-gray.png' },
-      { name: 'Titanium Black', hex: '#262626', image: '/phones/s24u-black.png' },
-      { name: 'Titanium Violet', hex: '#48405e', image: '/phones/s24u-violet.png' },
-      { name: 'Titanium Yellow', hex: '#d8c89d', image: '/phones/s24u-yellow.png' }
+      { name: 'Titanium Gray', hex: '#8b8b8b' },
+      { name: 'Titanium Black', hex: '#262626' },
+      { name: 'Titanium Violet', hex: '#48405e' },
+      { name: 'Titanium Yellow', hex: '#d8c89d' }
     ],
-    images: {
-      hero: 'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=1000&q=80',
-      isometric: 'https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=1000&q=80'
-    },
     technicalData: [
       {
         title: 'Network',
@@ -104,7 +99,6 @@ export const PHONES: Phone[] = [
     releaseDate: 'Sep 2023',
     releaseYear: 2023,
     price: 1199,
-    priceFormatted: '$1,199',
     statusTag: 'EDITORIAL PICK',
     condition: 'Pristine (New)',
     chipset: 'Apple A17 Pro',
@@ -135,15 +129,11 @@ export const PHONES: Phone[] = [
     osUpdates: '6+ Years Support Guarantee',
     specialFeature: 'Customizable Action Button, USB-C 3.2 Gen 2 (10Gbps), Spatial Video capture',
     finishes: [
-      { name: 'Natural Titanium', hex: '#9d9990', image: '/phones/ip15-natural.png' },
-      { name: 'Blue Titanium', hex: '#2f3844', image: '/phones/ip15-blue.png' },
-      { name: 'White Titanium', hex: '#e3e4e5', image: '/phones/ip15-white.png' },
-      { name: 'Black Titanium', hex: '#343332', image: '/phones/ip15-black.png' }
+      { name: 'Natural Titanium', hex: '#9d9990' },
+      { name: 'Blue Titanium', hex: '#2f3844' },
+      { name: 'White Titanium', hex: '#e3e4e5' },
+      { name: 'Black Titanium', hex: '#343332' }
     ],
-    images: {
-      hero: 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=1000&q=80',
-      isometric: 'https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=1000&q=80'
-    },
     technicalData: [
       {
         title: 'Network',
@@ -198,7 +188,6 @@ export const PHONES: Phone[] = [
     releaseDate: 'Oct 2023',
     releaseYear: 2023,
     price: 999,
-    priceFormatted: '$999',
     statusTag: 'FLAGSHIP',
     condition: 'Pristine (New)',
     chipset: 'Google Tensor G3',
@@ -229,15 +218,11 @@ export const PHONES: Phone[] = [
     osUpdates: '7 Years Full OS & Feature Drops',
     specialFeature: 'Infrared Object Temperature Sensor, Magic Editor, Best Take',
     finishes: [
-      { name: 'Bay Blue', hex: '#9abfe3', image: '/phones/p8p-bay.png' },
-      { name: 'Porcelain', hex: '#eae5dc', image: '/phones/p8p-porcelain.png' },
-      { name: 'Obsidian', hex: '#2c2d30', image: '/phones/p8p-obsidian.png' },
-      { name: 'Mint', hex: '#c5e2d6', image: '/phones/p8p-mint.png' }
+      { name: 'Bay Blue', hex: '#9abfe3' },
+      { name: 'Porcelain', hex: '#eae5dc' },
+      { name: 'Obsidian', hex: '#2c2d30' },
+      { name: 'Mint', hex: '#c5e2d6' }
     ],
-    images: {
-      hero: 'https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=1000&q=80',
-      isometric: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1000&q=80'
-    },
     technicalData: [
       {
         title: 'Network',
@@ -290,7 +275,6 @@ export const PHONES: Phone[] = [
     releaseDate: 'Dec 2023',
     releaseYear: 2023,
     price: 799,
-    priceFormatted: '$799',
     statusTag: 'FLAGSHIP',
     condition: 'Pristine (New)',
     chipset: 'Snapdragon 8 Gen 3',
@@ -321,14 +305,10 @@ export const PHONES: Phone[] = [
     osUpdates: '4 Years OS / 5 Years Security',
     specialFeature: 'Aqua Touch display technology, IR Blaster, Alert Slider',
     finishes: [
-      { name: 'Flowy Emerald', hex: '#2f4a41', image: '/phones/op12-green.png' },
-      { name: 'Silky Black', hex: '#212121', image: '/phones/op12-black.png' },
-      { name: 'Glacial White', hex: '#e9ebed', image: '/phones/op12-white.png' }
+      { name: 'Flowy Emerald', hex: '#2f4a41' },
+      { name: 'Silky Black', hex: '#212121' },
+      { name: 'Glacial White', hex: '#e9ebed' }
     ],
-    images: {
-      hero: 'https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=1000&q=80',
-      isometric: 'https://images.unsplash.com/photo-1580910051074-3eb694886505?auto=format&fit=crop&w=1000&q=80'
-    },
     technicalData: [
       {
         title: 'Network',
@@ -377,7 +357,6 @@ export const PHONES: Phone[] = [
     releaseDate: 'Feb 2024',
     releaseYear: 2024,
     price: 1399,
-    priceFormatted: '$1,399',
     statusTag: 'EDITORIAL PICK',
     condition: 'Pristine (New)',
     chipset: 'Snapdragon 8 Gen 3',
@@ -408,14 +387,10 @@ export const PHONES: Phone[] = [
     osUpdates: '4 Years Major Android / 5 Years Security',
     specialFeature: 'Stepless Variable Aperture, Leica Photography Kit compatibility, Two-way satellite comms',
     finishes: [
-      { name: 'Black Leather', hex: '#1c1c1c', image: '/phones/x14u-black.png' },
-      { name: 'White Leather', hex: '#f0ede6', image: '/phones/x14u-white.png' },
-      { name: 'Titanium Special', hex: '#777571', image: '/phones/x14u-titanium.png' }
+      { name: 'Black Leather', hex: '#1c1c1c' },
+      { name: 'White Leather', hex: '#f0ede6' },
+      { name: 'Titanium Special', hex: '#777571' }
     ],
-    images: {
-      hero: 'https://images.unsplash.com/photo-1567581935884-3349723552ca?auto=format&fit=crop&w=1000&q=80',
-      isometric: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1000&q=80'
-    },
     technicalData: [
       {
         title: 'Body',
@@ -444,155 +419,221 @@ export const PHONES: Phone[] = [
       }
     ]
   },
-  {
-    id: 'aura-x1-pro',
-    name: 'Aura X1 Pro',
-    brand: 'Aura',
-    tagline: 'Precision engineered for the modern data architect. A fundamental shift in mobile processing wrapped in a titanium chassis that defies convention.',
-    releaseDate: 'Mar 2024',
+    {
+    id: 'sony-xperia-1-vi',
+    name: 'Xperia 1 VI',
+    brand: 'Sony',
+    tagline: 'A camera-first flagship with a true continuous 85-170mm optical zoom, pro-grade video tools, and a 3.5mm headphone jack.',
+    releaseDate: 'Jun 2024',
     releaseYear: 2024,
-    price: 1149,
-    priceFormatted: '$1,149',
+    price: 1199,
     statusTag: 'FLAGSHIP',
     condition: 'Pristine (New)',
     chipset: 'Snapdragon 8 Gen 3',
     chipsetArch: '4 nm',
-    chipsetDescription: 'Built on a 4nm process for unprecedented efficiency and neural processing capabilities.',
-    displaySummary: '6.7" Dynamic LTPO AMOLED 2X 120Hz',
-    displayType: 'Dynamic LTPO AMOLED 2X',
-    displaySize: '6.7"',
-    displayResolution: '1440 x 3120 pixels',
+    chipsetDescription: '4nm flagship silicon with Adreno 750 graphics and Xperia Engine tuning for sustained camera and gaming workloads.',
+    displaySummary: '6.5" LTPO OLED 120Hz HDR BT.2020',
+    displayType: 'LTPO OLED',
+    displaySize: '6.5"',
+    displayResolution: '1080 x 2340 pixels',
     displayRefresh: '120Hz LTPO',
-    displayBrightness: '2800 nits (peak)',
-    cameraSummary: '50MP Triple Array System',
-    cameraMainSensor: '50MP Quantum Matrix (1/1.2")',
-    cameraMegapixels: 50,
-    cameraOpticalZoom: '5x Optical Periscope',
+    displayBrightness: '1300 nits (peak)',
+    cameraSummary: '48MP Triple Exmor T with 85-170mm Continuous Optical Zoom',
+    cameraMainSensor: '48MP Exmor T (1/1.35")',
+    cameraMegapixels: 48,
+    cameraOpticalZoom: '85-170mm Continuous Optical Zoom',
     batteryCapacity: 5000,
-    batterySummary: '5000 mAh Dual-Graphene Cell',
-    chargingSpeed: '120W Fast Charge / 50W Wireless',
-    chargingSpeedShort: '120W Fast Charge',
-    dimensions: '162.3 x 79.0 x 8.6 mm',
-    dimensionDepthMm: 8.6,
-    weightGrams: 232,
-    materials: 'Glass front (Gorilla Glass Armor), glass back (Gorilla Glass), titanium frame',
-    baseRam: '16 GB',
-    ramGbs: 16,
-    baseStorage: '512 GB UFS 4.0',
-    software: 'Aura OS 2.0 (Android 14 Kernel)',
-    osUpdates: '5 Years Continuous Microcode Patches',
-    specialFeature: 'Zero-latency neural tensor coprocessor, Aerospace grade titanium',
+    batterySummary: '5000 mAh with Battery Care',
+    chargingSpeed: '30W Wired / 15W Wireless',
+    chargingSpeedShort: '30W Fast Charge',
+    dimensions: '162.0 x 74.0 x 8.2 mm',
+    dimensionDepthMm: 8.2,
+    weightGrams: 192,
+    materials: 'Gorilla Glass Victus 2 front, matte textured glass back, aluminium frame, IP65/IP68',
+    baseRam: '12 GB',
+    ramGbs: 12,
+    baseStorage: '256 GB UFS 4.0',
+    software: 'Android 14',
+    osUpdates: '3 OS Upgrades / 4 Years Security',
+    specialFeature: 'Continuous optical zoom lens, 3.5mm headphone jack, microSDXC, Xperia pro video apps',
     finishes: [
-      { name: 'Onyx Black', hex: '#111111' },
-      { name: 'Titanium Silver', hex: '#c0c2c4' },
-      { name: 'Deep Cobalt', hex: '#1a3356' }
+      { name: 'Black', hex: '#171717' },
+      { name: 'Khaki Green', hex: '#4d5a43' },
+      { name: 'Platinum Silver', hex: '#c9c9c9' }
     ],
-    images: {
-      hero: 'https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=1000&q=80',
-      isometric: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1000&q=80'
-    },
     technicalData: [
       {
         title: 'Network',
         items: [
-          { label: 'TECHNOLOGY', value: 'GSM / CDMA / HSPA / EVDO / LTE / 5G' },
-          { label: '5G BANDS', value: '1, 2, 3, 5, 7, 8, 12, 20, 25, 28, 38, 40, 41, 66, 77, 78 SA/NSA/Sub6' }
+          { label: 'TECHNOLOGY', value: 'GSM / HSPA / LTE / 5G' },
+          { label: '5G BANDS', value: '1, 3, 5, 7, 8, 20, 28, 38, 40, 41, 77, 78 SA/NSA/Sub6' },
+          { label: 'SPEED', value: 'HSPA, LTE-A, 5G' }
         ]
       },
       {
         title: 'Body',
         items: [
-          { label: 'DIMENSIONS', value: '162.3 x 79.0 x 8.6 mm (6.39 x 3.11 x 0.34 in)' },
-          { label: 'WEIGHT', value: '232 g (8.18 oz)' },
-          { label: 'BUILD MATERIALS', value: 'Glass front (Gorilla Glass Armor), glass back (Gorilla Glass), titanium frame' }
+          { label: 'DIMENSIONS', value: '162.0 x 74.0 x 8.2 mm' },
+          { label: 'WEIGHT', value: '192 g (6.77 oz)' },
+          { label: 'BUILD MATERIALS', value: 'Glass front (Gorilla Glass Victus 2), glass back (Victus 2), aluminium frame' },
+          { label: 'SIM', value: 'Nano-SIM and eSIM or Dual SIM (Nano-SIM, dual stand-by)' },
+          { label: 'RESISTANCE', value: 'IP65/IP68 dust/water resistant' }
         ]
       },
       {
         title: 'Display',
         items: [
-          { label: 'TYPE', value: 'Dynamic LTPO AMOLED 2X, 120Hz, HDR10+, 2800 nits (peak)' },
-          { label: 'RESOLUTION', value: '1440 x 3120 pixels, 19.5:9 ratio (~505 ppi density)' }
+          { label: 'TYPE', value: 'LTPO OLED, 120Hz, HDR BT.2020, 1300 nits (peak)' },
+          { label: 'SIZE', value: '6.5 inches, 96.7 cm2' },
+          { label: 'RESOLUTION', value: '1080 x 2340 pixels, 19.5:9 ratio (~396 ppi density)' },
+          { label: 'PROTECTION', value: 'Corning Gorilla Glass Victus 2' }
+        ]
+      },
+      {
+        title: 'Platform',
+        items: [
+          { label: 'OS', value: 'Android 14' },
+          { label: 'CHIPSET', value: 'Qualcomm SM8650-AB Snapdragon 8 Gen 3 (4 nm)' },
+          { label: 'CPU', value: '8-core (1x3.3GHz Cortex-X4 & 3x3.2GHz Cortex-A720 & 2x3.0GHz Cortex-A720 & 2x2.3GHz Cortex-A520)' },
+          { label: 'GPU', value: 'Adreno 750' }
+        ]
+      },
+      {
+        title: 'Camera',
+        items: [
+          { label: 'TRIPLE ARRAY', value: '48 MP, f/1.9, 24mm (wide) + 12 MP, f/2.3, 85-170mm (periscope telephoto, continuous optical zoom) + 12 MP, f/2.2, 16mm (ultrawide)' },
+          { label: 'VIDEO', value: '4K@24/30/60/120fps HDR, 1080p@240fps, gyro-EIS' },
+          { label: 'SELFIE', value: '12 MP, f/2.0, 24mm (wide)' }
+        ]
+      },
+      {
+        title: 'Battery',
+        items: [
+          { label: 'CAPACITY', value: '5000 mAh' },
+          { label: 'CHARGING', value: '30W wired, 15W wireless, reverse wireless' },
+          { label: 'EXTRAS', value: '3.5mm headphone jack, microSDXC dedicated slot' }
         ]
       }
     ]
   },
   {
-    id: 'phone-model-x-pro',
-    name: 'Phone Model X Pro',
+    id: 'iphone-14-pro',
+    name: 'iPhone 14 Pro',
     brand: 'Apple',
-    tagline: '128GB Storage. Unlocked. Signature Matte Black edition for minimalist purists.',
-    releaseDate: 'Nov 2022',
+    tagline: 'The Dynamic Island debut: A16 Bionic performance, a 48MP main camera, and an always-on 120Hz display in surgical-grade stainless steel.',
+    releaseDate: 'Sep 2022',
     releaseYear: 2022,
     price: 899,
-    priceFormatted: '$899.00',
     statusTag: 'ARCHIVE',
     condition: 'Archive - Flawless',
-    chipset: 'A16 Bionic',
+    chipset: 'Apple A16 Bionic',
     chipsetArch: '4 nm',
-    chipsetDescription: 'Hexa-core architecture with enhanced memory bandwidth for effortless multi-tasking.',
-    displaySummary: '6.1" Super Retina XDR OLED',
-    displayType: 'Super Retina XDR OLED',
+    chipsetDescription: '6-core CPU with two performance and four efficiency cores, a 5-core GPU, and a 16-core Neural Engine built on a 4nm process.',
+    displaySummary: '6.1" LTPO Super Retina XDR OLED 120Hz',
+    displayType: 'LTPO Super Retina XDR OLED',
     displaySize: '6.1"',
     displayResolution: '1179 x 2556 pixels',
     displayRefresh: '120Hz ProMotion',
-    displayBrightness: '2000 nits',
-    cameraSummary: '48MP Dual-Pixel Array',
-    cameraMainSensor: '48MP Quad-Bayer',
+    displayBrightness: '2000 nits (peak)',
+    cameraSummary: '48MP Triple Array with 3x Telephoto',
+    cameraMainSensor: '48MP Sony IMX803 (1/1.28")',
     cameraMegapixels: 48,
     cameraOpticalZoom: '3x Optical Zoom',
     batteryCapacity: 3200,
-    batterySummary: '3200 mAh High Cycle Pack',
+    batterySummary: '3200 mAh Li-Ion',
     chargingSpeed: '20W Wired / 15W MagSafe',
     chargingSpeedShort: '20W Fast Charge',
     dimensions: '147.5 x 71.5 x 7.85 mm',
     dimensionDepthMm: 7.85,
     weightGrams: 206,
-    materials: 'Surgical-grade stainless steel, textured matte glass',
+    materials: 'Surgical-grade stainless steel frame, Ceramic Shield front, textured matte glass back',
     baseRam: '6 GB',
     ramGbs: 6,
     baseStorage: '128 GB NVMe',
-    software: 'iOS 17',
-    osUpdates: '5 Years Support Remaining',
-    specialFeature: 'Dynamic Island, Always-On Display, Photonic Engine',
+    software: 'iOS 16, upgradable to iOS 18',
+    osUpdates: '~6 Years Support',
+    specialFeature: 'Dynamic Island, Always-On Display, Photonic Engine, Emergency SOS via satellite',
     finishes: [
       { name: 'Space Black', hex: '#202020' },
+      { name: 'Silver', hex: '#e3e4e5' },
+      { name: 'Gold', hex: '#f4e2c8' },
       { name: 'Deep Purple', hex: '#3e3745' }
     ],
-    images: {
-      hero: 'https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=1000&q=80'
-    },
     technicalData: [
+      {
+        title: 'Network',
+        items: [
+          { label: 'TECHNOLOGY', value: 'GSM / CDMA / HSPA / EVDO / LTE / 5G' },
+          { label: '5G BANDS', value: 'Sub-6 GHz and mmWave (region dependent)' },
+          { label: 'SPEED', value: 'HSPA, LTE-A, 5G' }
+        ]
+      },
       {
         title: 'Body',
         items: [
           { label: 'DIMENSIONS', value: '147.5 x 71.5 x 7.85 mm' },
-          { label: 'WEIGHT', value: '206 g' }
+          { label: 'WEIGHT', value: '206 g (7.27 oz)' },
+          { label: 'BUILD MATERIALS', value: 'Surgical-grade stainless steel frame, Ceramic Shield front, textured matte glass back' },
+          { label: 'SIM', value: 'Nano-SIM and eSIM or Dual eSIM' },
+          { label: 'RESISTANCE', value: 'IP68 dust/water resistant (up to 6m for 30 min)' }
+        ]
+      },
+      {
+        title: 'Display',
+        items: [
+          { label: 'TYPE', value: 'LTPO Super Retina XDR OLED, 120Hz, HDR10, Dolby Vision, 2000 nits (peak)' },
+          { label: 'SIZE', value: '6.1 inches, 91.7 cm2' },
+          { label: 'RESOLUTION', value: '1179 x 2556 pixels, 19.5:9 ratio (~460 ppi density)' },
+          { label: 'PROTECTION', value: 'Ceramic Shield glass' }
+        ]
+      },
+      {
+        title: 'Platform',
+        items: [
+          { label: 'OS', value: 'iOS 16, upgradable to iOS 18' },
+          { label: 'CHIPSET', value: 'Apple A16 Bionic (4 nm)' },
+          { label: 'CPU', value: '6-core (2x3.46GHz Everest & 4x2.02GHz Sawtooth)' },
+          { label: 'GPU', value: 'Apple GPU (5-core graphics)' }
+        ]
+      },
+      {
+        title: 'Camera',
+        items: [
+          { label: 'TRIPLE ARRAY', value: '48 MP, f/1.8, 24mm (wide) + 12 MP, f/2.8, 77mm (telephoto, 3x) + 12 MP, f/2.2, 13mm (ultrawide)' },
+          { label: 'VIDEO', value: '4K@24/25/30/60fps, 1080p@30/60/120/240fps, Dolby Vision HDR, ProRes' },
+          { label: 'SELFIE', value: '12 MP, f/1.9, 23mm (wide), autofocus' }
+        ]
+      },
+      {
+        title: 'Battery',
+        items: [
+          { label: 'CAPACITY', value: '3200 mAh' },
+          { label: 'CHARGING', value: '20W wired, 15W MagSafe wireless, 7.5W Qi wireless' }
         ]
       }
     ]
   },
   {
-    id: 'galaxy-stream-24',
-    name: 'Galaxy Stream 24',
+    id: 'galaxy-s24',
+    name: 'Galaxy S24',
     brand: 'Samsung',
-    tagline: '256GB Storage. Unlocked. Phantom Silver Finish. Ultra slim ergonomics.',
+    tagline: 'A compact Galaxy AI flagship: 6.2-inch 120Hz LTPO AMOLED, a 50MP main camera, and seven years of promised software support.',
     releaseDate: 'Jan 2024',
     releaseYear: 2024,
     price: 749,
-    priceFormatted: '$749.00',
-    statusTag: 'VINTAGE',
-    condition: 'Vintage - Excellent',
+    statusTag: 'FLAGSHIP',
+    condition: 'Pristine (New)',
     chipset: 'Exynos 2400 / Snapdragon 8 Gen 3',
     chipsetArch: '4 nm',
-    chipsetDescription: 'Optimized 10-core mobile CPU with Xclipse 940 GPU powered by AMD RDNA 3.',
-    displaySummary: '6.2" FHD+ Dynamic AMOLED 2X',
+    chipsetDescription: '10-core 4nm platform with Xclipse 940 graphics in global models; US units ship with Snapdragon 8 Gen 3 for Galaxy.',
+    displaySummary: '6.2" FHD+ Dynamic AMOLED 2X 120Hz',
     displayType: 'Dynamic AMOLED 2X',
     displaySize: '6.2"',
     displayResolution: '1080 x 2340 pixels',
     displayRefresh: '120Hz LTPO',
-    displayBrightness: '2600 nits',
+    displayBrightness: '2600 nits (peak)',
     cameraSummary: '50MP Triple Camera System',
-    cameraMainSensor: '50MP ISOCELL GN3',
+    cameraMainSensor: '50MP ISOCELL GN3 (1/1.56")',
     cameraMegapixels: 50,
     cameraOpticalZoom: '3x Optical Zoom',
     batteryCapacity: 4000,
@@ -602,55 +643,96 @@ export const PHONES: Phone[] = [
     dimensions: '147.0 x 70.6 x 7.6 mm',
     dimensionDepthMm: 7.6,
     weightGrams: 168,
-    materials: 'Armor Aluminum 2, Gorilla Glass Victus 2',
+    materials: 'Armor Aluminum 2 frame, Gorilla Glass Victus 2 front and back',
     baseRam: '8 GB',
     ramGbs: 8,
     baseStorage: '256 GB UFS 4.0',
     software: 'One UI 6.1 (Android 14)',
-    osUpdates: '7 Generations of OS Upgrades',
-    specialFeature: 'Galaxy AI Live Translate, Circle to Search, Ultra-light 168g body',
+    osUpdates: '7 Years OS & Security Upgrades',
+    specialFeature: 'Galaxy AI, Circle to Search, Live Translate, Ultra-light 168g body',
     finishes: [
       { name: 'Onyx Black', hex: '#1e1e1e' },
       { name: 'Marble Gray', hex: '#c5c5c5' },
-      { name: 'Cobalt Violet', hex: '#413c54' }
+      { name: 'Cobalt Violet', hex: '#413c54' },
+      { name: 'Amber Yellow', hex: '#f3dfa6' }
     ],
-    images: {
-      hero: 'https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=1000&q=80'
-    },
     technicalData: [
+      {
+        title: 'Network',
+        items: [
+          { label: 'TECHNOLOGY', value: 'GSM / CDMA / HSPA / EVDO / LTE / 5G' },
+          { label: '5G BANDS', value: '1, 2, 3, 5, 7, 8, 12, 20, 25, 28, 38, 40, 41, 66, 77, 78 SA/NSA/Sub6' },
+          { label: 'SPEED', value: 'HSPA, LTE-A, 5G' }
+        ]
+      },
       {
         title: 'Body',
         items: [
           { label: 'DIMENSIONS', value: '147.0 x 70.6 x 7.6 mm' },
-          { label: 'WEIGHT', value: '168 g' }
+          { label: 'WEIGHT', value: '168 g (5.93 oz)' },
+          { label: 'BUILD MATERIALS', value: 'Armor Aluminum 2 frame, Gorilla Glass Victus 2 front and back' },
+          { label: 'SIM', value: 'Nano-SIM and eSIM or Dual SIM' },
+          { label: 'RESISTANCE', value: 'IP68 dust/water resistant (up to 1.5m for 30 min)' }
+        ]
+      },
+      {
+        title: 'Display',
+        items: [
+          { label: 'TYPE', value: 'Dynamic LTPO AMOLED 2X, 120Hz, HDR10+, 2600 nits (peak)' },
+          { label: 'SIZE', value: '6.2 inches, 94.4 cm2' },
+          { label: 'RESOLUTION', value: '1080 x 2340 pixels, 19.5:9 ratio (~416 ppi density)' },
+          { label: 'PROTECTION', value: 'Corning Gorilla Glass Victus 2' }
+        ]
+      },
+      {
+        title: 'Platform',
+        items: [
+          { label: 'OS', value: 'Android 14, One UI 6.1' },
+          { label: 'CHIPSET', value: 'Exynos 2400 (4 nm) / Snapdragon 8 Gen 3 (4 nm, US)' },
+          { label: 'CPU', value: '10-core (Exynos) or 8-core (Snapdragon)' },
+          { label: 'GPU', value: 'Xclipse 940 (AMD RDNA 3) / Adreno 750' }
+        ]
+      },
+      {
+        title: 'Camera',
+        items: [
+          { label: 'TRIPLE ARRAY', value: '50 MP, f/1.8, 24mm (wide) + 10 MP, f/2.4, 67mm (telephoto, 3x) + 12 MP, f/2.2, 13mm (ultrawide)' },
+          { label: 'VIDEO', value: '8K@24/30fps, 4K@30/60fps, 1080p@30/60/240fps, HDR10+' },
+          { label: 'SELFIE', value: '12 MP, f/2.2, 26mm (wide)' }
+        ]
+      },
+      {
+        title: 'Battery',
+        items: [
+          { label: 'CAPACITY', value: '4000 mAh' },
+          { label: 'CHARGING', value: '25W wired, 15W wireless, 4.5W reverse wireless' }
         ]
       }
     ]
   },
   {
-    id: 'pixel-core-8',
-    name: 'Pixel Core 8',
+    id: 'pixel-8',
+    name: 'Pixel 8',
     brand: 'Google',
-    tagline: '128GB Storage. Unlocked. Obsidian Core. Compact everyday flagship.',
+    tagline: 'The compact Pixel with Tensor G3 AI smarts, a 120Hz Actua display, and seven years of updates at a friendlier price.',
     releaseDate: 'Oct 2023',
     releaseYear: 2023,
     price: 599,
-    priceFormatted: '$599.00',
-    statusTag: 'VINTAGE',
-    condition: 'Vintage - Excellent',
+    statusTag: 'FLAGSHIP',
+    condition: 'Pristine (New)',
     chipset: 'Google Tensor G3',
     chipsetArch: '4 nm',
-    chipsetDescription: 'Custom Tensor TPU driving on-device voice processing, Call Screen, and Real Tone algorithms.',
+    chipsetDescription: 'Nine-core Tensor G3 with a custom TPU for on-device generative AI, Call Screen, and Real Tone imaging.',
     displaySummary: '6.2" Actua OLED 120Hz',
     displayType: 'Actua OLED',
     displaySize: '6.2"',
     displayResolution: '1080 x 2400 pixels',
     displayRefresh: '120Hz',
-    displayBrightness: '2000 nits',
+    displayBrightness: '2000 nits (peak)',
     cameraSummary: '50MP Dual Camera with Macro Focus',
-    cameraMainSensor: '50MP Octa PD',
+    cameraMainSensor: '50MP ISOCELL GN2 (1/1.31")',
     cameraMegapixels: 50,
-    cameraOpticalZoom: '2x Sensor Crop',
+    cameraOpticalZoom: '2x Super Res Zoom',
     batteryCapacity: 4575,
     batterySummary: '4575 mAh Adaptive Battery',
     chargingSpeed: '27W Wired / 18W Wireless',
@@ -658,27 +740,68 @@ export const PHONES: Phone[] = [
     dimensions: '150.5 x 70.8 x 8.9 mm',
     dimensionDepthMm: 8.9,
     weightGrams: 187,
-    materials: 'Matte aluminum frame, Gorilla Glass Victus back',
+    materials: 'Matte aluminum frame, Gorilla Glass Victus front and back',
     baseRam: '8 GB',
     ramGbs: 8,
     baseStorage: '128 GB UFS 3.1',
-    software: 'Android 14',
-    osUpdates: '7 Years of OS & Security Updates',
-    specialFeature: 'Clear Calling, Audio Magic Eraser, Best Take',
+    software: 'Android 14, upgradable to Android 15',
+    osUpdates: '7 Years OS & Security Updates',
+    specialFeature: 'Best Take, Magic Editor, Audio Magic Eraser, Clear Calling, 7-year update commitment',
     finishes: [
       { name: 'Obsidian', hex: '#232426' },
       { name: 'Hazel', hex: '#58615b' },
       { name: 'Rose', hex: '#d9a89d' }
     ],
-    images: {
-      hero: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1000&q=80'
-    },
     technicalData: [
+      {
+        title: 'Network',
+        items: [
+          { label: 'TECHNOLOGY', value: 'GSM / HSPA / LTE / 5G' },
+          { label: '5G BANDS', value: '1, 2, 3, 5, 7, 8, 12, 20, 25, 26, 28, 38, 40, 41, 66, 71, 77, 78 SA/NSA/Sub6' },
+          { label: 'SPEED', value: 'HSPA, LTE-A, 5G' }
+        ]
+      },
       {
         title: 'Body',
         items: [
           { label: 'DIMENSIONS', value: '150.5 x 70.8 x 8.9 mm' },
-          { label: 'WEIGHT', value: '187 g' }
+          { label: 'WEIGHT', value: '187 g (6.60 oz)' },
+          { label: 'BUILD MATERIALS', value: 'Matte aluminum frame, Gorilla Glass Victus front and back' },
+          { label: 'SIM', value: 'Nano-SIM and eSIM' },
+          { label: 'RESISTANCE', value: 'IP68 dust/water resistant (up to 1.5m for 30 min)' }
+        ]
+      },
+      {
+        title: 'Display',
+        items: [
+          { label: 'TYPE', value: 'Actua OLED, 120Hz, HDR10+, 2000 nits (peak)' },
+          { label: 'SIZE', value: '6.2 inches, 91.6 cm2' },
+          { label: 'RESOLUTION', value: '1080 x 2400 pixels, 20:9 ratio (~428 ppi density)' },
+          { label: 'PROTECTION', value: 'Corning Gorilla Glass Victus' }
+        ]
+      },
+      {
+        title: 'Platform',
+        items: [
+          { label: 'OS', value: 'Android 14, upgradable to Android 15' },
+          { label: 'CHIPSET', value: 'Google Tensor G3 (4 nm)' },
+          { label: 'CPU', value: '9-core (1x3.0GHz Cortex-X3 & 4x2.45GHz Cortex-A715 & 4x2.15GHz Cortex-A510)' },
+          { label: 'GPU', value: 'Immortalis-G715s MC10' }
+        ]
+      },
+      {
+        title: 'Camera',
+        items: [
+          { label: 'DUAL ARRAY', value: '50 MP, f/1.7, 25mm (wide) + 12 MP, f/2.2, 125˚ (ultrawide) with macro focus' },
+          { label: 'VIDEO', value: '4K@24/30/60fps, 1080p@30/60/120/240fps, HDR, gyro-EIS' },
+          { label: 'SELFIE', value: '10.5 MP, f/2.2, 20mm (ultrawide)' }
+        ]
+      },
+      {
+        title: 'Battery',
+        items: [
+          { label: 'CAPACITY', value: '4575 mAh' },
+          { label: 'CHARGING', value: '27W wired, 18W wireless, reverse wireless' }
         ]
       }
     ]

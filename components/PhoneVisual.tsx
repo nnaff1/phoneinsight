@@ -10,50 +10,137 @@ interface PhoneVisualProps {
   className?: string;
 }
 
+/** Brushed-metal chassis: a light-to-dark sweep based on the finish colour. */
+function frameStyle(color: string): React.CSSProperties {
+  return {
+    backgroundColor: color,
+    backgroundImage: `linear-gradient(145deg, color-mix(in srgb, ${color} 72%, white) 0%, ${color} 46%, color-mix(in srgb, ${color} 74%, black) 100%)`,
+  };
+}
+
+function edgeStyle(color: string): React.CSSProperties {
+  return { backgroundColor: `color-mix(in srgb, ${color} 76%, black)` };
+}
+
+/** Screen glass tinted with the finish colour so each device feels distinct. */
+function screenStyle(color: string): React.CSSProperties {
+  return {
+    backgroundColor: '#08080a',
+    backgroundImage: `radial-gradient(130% 75% at 18% 0%, color-mix(in srgb, ${color} 36%, #1b1b1d) 0%, #0b0b0d 55%, #060607 100%)`,
+  };
+}
+
+function SideButtons({ color }: { color: string }) {
+  return (
+    <>
+      <span
+        className="absolute -right-[2px] top-[23%] h-[13%] w-[3px] rounded-r-[2px]"
+        style={edgeStyle(color)}
+        aria-hidden="true"
+      />
+      <span
+        className="absolute -left-[2px] top-[19%] h-[6%] w-[3px] rounded-l-[2px]"
+        style={edgeStyle(color)}
+        aria-hidden="true"
+      />
+      <span
+        className="absolute -left-[2px] top-[27%] h-[9%] w-[3px] rounded-l-[2px]"
+        style={edgeStyle(color)}
+        aria-hidden="true"
+      />
+    </>
+  );
+}
+
+function BatteryGlyph() {
+  return (
+    <span className="inline-flex items-center gap-[2px]" aria-hidden="true">
+      <span className="flex h-[7px] w-[13px] items-center rounded-[2px] border border-white/40 p-[1px]">
+        <span className="h-full w-[70%] rounded-[1px] bg-white/80" />
+      </span>
+      <span className="h-[3px] w-[1.5px] rounded-r-[1px] bg-white/40" />
+    </span>
+  );
+}
+
+function StatusBar({ isApple }: { isApple: boolean }) {
+  return (
+    <div className="flex w-full items-center justify-between">
+      <span className="w-8 text-[8px] font-medium tabular-nums text-white/70 sm:text-[9px]">9:41</span>
+      {isApple ? (
+        <span className="flex h-[11px] w-11 items-center justify-end rounded-full border border-white/[0.06] bg-black px-1 sm:h-[13px] sm:w-14 sm:px-1.5">
+          <span className="h-[3px] w-[3px] rounded-full bg-[#15294a]" />
+        </span>
+      ) : (
+        <span className="h-[7px] w-[7px] rounded-full border border-white/10 bg-black sm:h-[9px] sm:w-[9px]" />
+      )}
+      <span className="flex w-8 items-center justify-end gap-0.5 text-[7px] font-medium text-white/60 sm:text-[8px]">
+        <span>5G</span>
+        <BatteryGlyph />
+      </span>
+    </div>
+  );
+}
+
+function FinishDot({ color }: { color: string }) {
+  return (
+    <span
+      className="inline-block h-1.5 w-1.5 shrink-0 rounded-full ring-1 ring-white/25"
+      style={{ backgroundColor: color }}
+      aria-hidden="true"
+    />
+  );
+}
+
 export function PhoneVisual({ phone, selectedColor, variant = 'perspective', className = '' }: PhoneVisualProps) {
-  const currentColor = selectedColor || phone.finishes[0]?.hex || '#1a1a1a';
+  const color = selectedColor || phone.finishes[0]?.hex || '#1a1a1a';
   const isApple = phone.brand === 'Apple';
-  const isPixel = phone.brand === 'Google';
-  const isSamsung = phone.brand === 'Samsung';
 
   if (variant === 'card') {
     return (
-      <div className={`relative w-full aspect-[4/3] bg-gradient-to-b from-neutral-100 to-neutral-200/60 rounded-xl overflow-hidden flex items-center justify-center p-4 group ${className}`}>
-        {/* Device Representation with High-End Minimalist Frame */}
-        <div 
-          className="relative w-36 h-56 rounded-[2rem] p-1.5 shadow-2xl transition-all duration-500 ease-out group-hover:scale-105 group-hover:-translate-y-1"
-          style={{
-            background: currentColor,
-            boxShadow: `0 20px 30px -10px rgba(0,0,0,0.3), inset 0 1px 2px rgba(255,255,255,0.4)`
-          }}
+      <div
+        className={`relative flex h-48 w-full items-center justify-center overflow-hidden rounded-xl border border-neutral-200/70 bg-[radial-gradient(120%_100%_at_50%_0%,#ffffff_0%,#f4f2ec_58%,#e8e5dc_100%)] group ${className}`}
+      >
+        {/* Contact shadow on the studio floor */}
+        <span
+          className="absolute bottom-[0.6rem] h-2.5 w-24 rounded-[50%] bg-neutral-950/25 blur-[6px]"
+          aria-hidden="true"
+        />
+
+        {/* Device */}
+        <div
+          className="relative z-10 h-[11rem] aspect-[10/21] rounded-[1.45rem] p-[3.5px] shadow-[0_18px_28px_-14px_rgba(20,19,16,0.45)] ring-1 ring-black/10 transition-transform duration-500 ease-out group-hover:-translate-y-0.5"
+          style={frameStyle(color)}
         >
-          {/* Inner Bezel */}
-          <div className="w-full h-full bg-black rounded-[1.75rem] overflow-hidden relative border border-neutral-800 flex flex-col justify-between p-2">
-            {/* Notch / Dynamic Island / Punch Hole */}
-            <div className="flex justify-center w-full z-10">
+          <SideButtons color={color} />
+          <div
+            className="relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[1.2rem] border border-white/10 px-2 pb-2.5 pt-3"
+            style={screenStyle(color)}
+          >
+            <div className="flex justify-center">
               {isApple ? (
-                <div className="w-10 h-3 bg-neutral-900 rounded-full mt-1 border border-neutral-800" />
+                <span className="h-[7px] w-8 rounded-full bg-black ring-1 ring-white/[0.06]" />
               ) : (
-                <div className="w-2.5 h-2.5 bg-neutral-900 rounded-full mt-1.5 border border-neutral-700" />
+                <span className="h-[5px] w-[5px] rounded-full bg-black ring-1 ring-white/10" />
               )}
             </div>
 
-            {/* Screen Content Graphic */}
-            <div className="space-y-1 px-1">
-              <div className="text-[7px] font-mono tracking-wider text-neutral-400 uppercase">{phone.brand}</div>
-              <div className="text-[9px] font-bold text-white tracking-tight leading-none truncate">{phone.name}</div>
-              <div className="h-0.5 w-6 bg-emerald-500 rounded-full my-1"></div>
-              <div className="text-[7px] text-neutral-400">{phone.chipset}</div>
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-1">
+                <FinishDot color={color} />
+                <span className="truncate font-mono text-[6.5px] uppercase tracking-[0.14em] text-white/55">
+                  {phone.brand}
+                </span>
+              </div>
+              <div className="truncate text-[9px] font-semibold leading-tight tracking-[-0.01em] text-white">
+                {phone.name}
+              </div>
+              <div className="h-px w-5 bg-white/25" aria-hidden="true" />
+              <div className="truncate text-[6.5px] leading-tight text-white/55">{phone.chipset}</div>
             </div>
 
-            {/* Bottom Bar indicator */}
-            <div className="w-12 h-0.5 bg-neutral-700 rounded-full mx-auto mb-1"></div>
+            <span className="mx-auto block h-[2px] w-8 rounded-full bg-white/25" aria-hidden="true" />
           </div>
-        </div>
-
-        {/* Brand Watermark / Subtle Glow */}
-        <div className="absolute top-3 right-3 text-[10px] font-mono uppercase tracking-widest text-neutral-400 bg-white/70 px-2 py-0.5 rounded-full border border-neutral-200">
-          {phone.brand}
         </div>
       </div>
     );
@@ -61,33 +148,55 @@ export function PhoneVisual({ phone, selectedColor, variant = 'perspective', cla
 
   if (variant === 'arena') {
     return (
-      <div className={`relative w-full aspect-[4/3] bg-gradient-to-b from-neutral-100 to-neutral-200/50 rounded-2xl flex items-center justify-center p-6 border border-neutral-200/80 shadow-inner ${className}`}>
-        <div 
-          className="relative w-40 h-64 rounded-[2.25rem] p-1.5 shadow-2xl transition-transform duration-500 hover:scale-105"
-          style={{
-            background: currentColor,
-            boxShadow: `0 25px 40px -12px rgba(0,0,0,0.35), inset 0 1px 2px rgba(255,255,255,0.4)`
-          }}
+      <div
+        className={`relative flex h-[17rem] w-full items-center justify-center overflow-hidden rounded-xl border border-neutral-200/80 bg-[radial-gradient(120%_100%_at_50%_0%,#ffffff_0%,#f4f2ec_58%,#e8e5dc_100%)] sm:h-[18.5rem] ${className}`}
+      >
+        <span className="subtle-grid pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
+        <span
+          className="pointer-events-none absolute h-56 w-56 rounded-full opacity-[0.14] blur-3xl"
+          style={{ background: color }}
+          aria-hidden="true"
+        />
+        <span
+          className="absolute bottom-[1.4rem] h-3 w-24 rounded-[50%] bg-neutral-950/25 blur-[7px]"
+          aria-hidden="true"
+        />
+
+        <div
+          className="relative z-10 h-[13.5rem] aspect-[10/21] rounded-[1.75rem] p-[4px] shadow-[0_28px_40px_-18px_rgba(20,19,16,0.48)] ring-1 ring-black/10 transition-transform duration-500 ease-out sm:h-[14.75rem] sm:rounded-[1.95rem] sm:p-[5px] hover:-translate-y-1"
+          style={frameStyle(color)}
         >
-          <div className="w-full h-full bg-neutral-950 rounded-[2rem] overflow-hidden relative border border-neutral-800 flex flex-col justify-between p-3.5">
-            <div className="flex justify-center w-full">
-              {isApple ? (
-                <div className="w-12 h-3.5 bg-black rounded-full border border-neutral-800 flex items-center justify-end px-1.5">
-                  <div className="w-1 h-1 rounded-full bg-blue-900/60"></div>
+          <SideButtons color={color} />
+          <div
+            className="relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[1.45rem] border border-white/10 px-3 pb-3 pt-3 sm:rounded-[1.6rem] sm:px-3.5"
+            style={screenStyle(color)}
+          >
+            <StatusBar isApple={isApple} />
+
+            <div className="space-y-2">
+              <div className="flex items-center gap-1.5">
+                <FinishDot color={color} />
+                <span className="truncate font-mono text-[7px] uppercase tracking-[0.14em] text-white/55">
+                  {phone.chipsetArch} node
+                </span>
+              </div>
+              <div className="truncate text-[11px] font-semibold leading-tight tracking-[-0.01em] text-white sm:text-xs">
+                {phone.chipset}
+              </div>
+              <div className="h-px w-full bg-white/10" aria-hidden="true" />
+              <dl className="space-y-1.5 text-[8px] leading-tight sm:text-[9px]">
+                <div className="flex items-baseline justify-between gap-2">
+                  <dt className="shrink-0 font-mono uppercase tracking-[0.12em] text-white/40">Display</dt>
+                  <dd className="truncate text-white/85">{phone.displayResolution}</dd>
                 </div>
-              ) : (
-                <div className="w-2.5 h-2.5 bg-black rounded-full border border-neutral-700" />
-              )}
+                <div className="flex items-baseline justify-between gap-2">
+                  <dt className="shrink-0 font-mono uppercase tracking-[0.12em] text-white/40">Battery</dt>
+                  <dd className="truncate tabular-nums text-white/85">{phone.batteryCapacity} mAh</dd>
+                </div>
+              </dl>
             </div>
 
-            {/* Mini Specs HUD */}
-            <div className="bg-neutral-900/80 backdrop-blur rounded-xl p-2 border border-neutral-800 space-y-1">
-              <div className="text-[8px] uppercase tracking-wider text-emerald-400 font-mono font-semibold">{phone.chipsetArch} Node</div>
-              <div className="text-[10px] font-semibold text-white truncate">{phone.chipset}</div>
-              <div className="text-[8px] text-neutral-400 truncate">{phone.displayResolution}</div>
-            </div>
-
-            <div className="w-16 h-1 bg-neutral-700 rounded-full mx-auto"></div>
+            <span className="mx-auto block h-[3px] w-12 rounded-full bg-white/25 sm:w-14" aria-hidden="true" />
           </div>
         </div>
       </div>
@@ -96,71 +205,85 @@ export function PhoneVisual({ phone, selectedColor, variant = 'perspective', cla
 
   // Large Hero / Perspective View
   return (
-    <div className={`relative w-full aspect-[16/10] md:aspect-[16/9] bg-gradient-to-b from-neutral-100/90 via-neutral-100/50 to-neutral-200/70 rounded-2xl md:rounded-3xl border border-neutral-200/80 flex items-center justify-center overflow-hidden shadow-sm ${className}`}>
-      {/* Background Ambient Grid & Glow */}
-      <div className="absolute inset-0 subtle-grid opacity-60"></div>
-      <div 
-        className="absolute w-96 h-96 rounded-full blur-3xl opacity-30 pointer-events-none"
-        style={{ background: currentColor }}
-      ></div>
+    <div
+      className={`relative flex h-[21.5rem] w-full items-center justify-center overflow-hidden rounded-2xl border border-neutral-200/80 bg-[radial-gradient(120%_90%_at_50%_0%,#ffffff_0%,#f4f2ec_55%,#e7e4db_100%)] sm:h-[25rem] md:h-[27.5rem] ${className}`}
+    >
+      <span className="subtle-grid pointer-events-none absolute inset-0 opacity-45" aria-hidden="true" />
+      <span
+        className="pointer-events-none absolute h-80 w-80 rounded-full opacity-[0.14] blur-3xl"
+        style={{ background: color }}
+        aria-hidden="true"
+      />
+      <span
+        className="absolute bottom-[2.1rem] h-4 w-32 rounded-[50%] bg-neutral-950/25 blur-[9px] sm:bottom-[2.4rem] sm:w-40"
+        aria-hidden="true"
+      />
 
-      {/* Floating 3D Isometric / Angled Smartphone Hardware Render */}
-      <div className="relative z-10 transition-all duration-700 transform hover:rotate-1 hover:scale-[1.02]">
-        <div 
-          className="relative w-56 md:w-72 h-80 md:h-[26rem] rounded-[2.8rem] p-2 shadow-2xl transition-all duration-500"
-          style={{
-            background: currentColor,
-            boxShadow: `0 35px 60px -15px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,255,255,0.3) inset`
-          }}
+      {/* Device */}
+      <div
+        className="relative z-10 h-[17.5rem] aspect-[10/21] rounded-[2rem] p-[5px] shadow-[0_38px_54px_-22px_rgba(20,19,16,0.52)] ring-1 ring-black/10 transition-transform duration-500 ease-out sm:h-[21rem] sm:rounded-[2.3rem] sm:p-[6px] md:h-[23.25rem] hover:-translate-y-1"
+        style={frameStyle(color)}
+      >
+        <SideButtons color={color} />
+        <div
+          className="relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[1.7rem] border border-white/10 px-3.5 pb-3.5 pt-3 sm:rounded-[1.95rem] sm:px-4 sm:pb-4"
+          style={screenStyle(color)}
         >
-          {/* Edge Antenna bands & Titanium Bezel texture */}
-          <div className="w-full h-full bg-neutral-950 rounded-[2.4rem] overflow-hidden relative border border-neutral-800/80 flex flex-col justify-between p-4">
-            
-            {/* Screen Top Bezel & Camera Cutout */}
-            <div className="flex items-center justify-between w-full px-2 pt-1">
-              <span className="text-[9px] font-mono text-neutral-400 font-medium">9:41</span>
-              {isApple ? (
-                <div className="w-14 h-4 bg-black rounded-full border border-neutral-800 flex items-center justify-between px-2">
-                  <div className="w-1 h-1 rounded-full bg-neutral-700"></div>
-                  <div className="w-1.5 h-1.5 rounded-full bg-blue-900/60"></div>
-                </div>
-              ) : (
-                <div className="w-3 h-3 bg-black rounded-full border border-neutral-700" />
-              )}
-              <div className="flex items-center gap-1 text-[9px] font-mono text-neutral-400">
-                <span>5G</span>
-                <span>100%</span>
+          <StatusBar isApple={isApple} />
+
+          <div className="space-y-2.5">
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-1.5">
+                <FinishDot color={color} />
+                <span className="truncate font-mono text-[7.5px] uppercase tracking-[0.16em] text-white/55 sm:text-[8px]">
+                  {phone.brand} · {phone.releaseYear}
+                </span>
               </div>
+              <h4 className="text-[13px] font-semibold leading-snug tracking-[-0.015em] text-white sm:text-[15px]">
+                {phone.name}
+              </h4>
+              <p className="line-clamp-2 text-[8.5px] leading-relaxed text-white/55 sm:text-[9.5px]">
+                {phone.tagline}
+              </p>
             </div>
 
-            {/* Realistic UI Dashboard Screen */}
-            <div className="space-y-2 py-2">
-              <div className="bg-neutral-900/70 border border-neutral-800/90 rounded-2xl p-3.5 backdrop-blur-md">
-                <div className="flex items-center justify-between mb-1.5">
-                  <span className="text-[9px] font-mono text-emerald-400 font-semibold uppercase tracking-wider">Active System</span>
-                  <span className="text-[9px] font-mono text-neutral-400">{phone.releaseDate}</span>
-                </div>
-                <h4 className="text-sm md:text-base font-bold text-white tracking-tight leading-tight">{phone.name}</h4>
-                <p className="text-[10px] text-neutral-400 mt-1 line-clamp-2 leading-relaxed">{phone.tagline}</p>
-              </div>
+            <div className="h-px w-full bg-white/10" aria-hidden="true" />
 
-              <div className="grid grid-cols-2 gap-2">
-                <div className="bg-neutral-900/60 border border-neutral-800/80 rounded-xl p-2.5">
-                  <div className="text-[8px] font-mono text-neutral-400 uppercase">Architecture</div>
-                  <div className="text-[11px] font-semibold text-neutral-100 truncate mt-0.5">{phone.chipsetArch} Node</div>
-                  <div className="text-[9px] text-neutral-400 truncate">{phone.chipset}</div>
-                </div>
-                <div className="bg-neutral-900/60 border border-neutral-800/80 rounded-xl p-2.5">
-                  <div className="text-[8px] font-mono text-neutral-400 uppercase">Optics</div>
-                  <div className="text-[11px] font-semibold text-neutral-100 truncate mt-0.5">{phone.cameraMegapixels}MP Array</div>
-                  <div className="text-[9px] text-neutral-400 truncate">{phone.cameraOpticalZoom}</div>
-                </div>
+            <dl className="space-y-1.5 text-[8.5px] leading-tight sm:text-[9.5px]">
+              <div className="flex items-baseline justify-between gap-2">
+                <dt className="shrink-0 font-mono text-[6.5px] uppercase tracking-[0.14em] text-white/40 sm:text-[7.5px]">
+                  Silicon
+                </dt>
+                <dd className="truncate font-medium text-white/90">{phone.chipset}</dd>
               </div>
-            </div>
-
-            {/* Gesture Navigation Pill */}
-            <div className="w-20 h-1 bg-neutral-600 rounded-full mx-auto mb-0.5"></div>
+              <div className="flex items-baseline justify-between gap-2">
+                <dt className="shrink-0 font-mono text-[6.5px] uppercase tracking-[0.14em] text-white/40 sm:text-[7.5px]">
+                  Display
+                </dt>
+                <dd className="truncate font-medium text-white/90 tabular-nums">
+                  {(phone.displaySize || '').concat(' · ', phone.displayRefresh)}
+                </dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-2">
+                <dt className="shrink-0 font-mono text-[6.5px] uppercase tracking-[0.14em] text-white/40 sm:text-[7.5px]">
+                  Optics
+                </dt>
+                <dd className="truncate font-medium text-white/90 tabular-nums">
+                  {phone.cameraMegapixels} MP main
+                </dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-2">
+                <dt className="shrink-0 font-mono text-[6.5px] uppercase tracking-[0.14em] text-white/40 sm:text-[7.5px]">
+                  Battery
+                </dt>
+                <dd className="truncate font-medium text-white/90 tabular-nums">
+                  {phone.batteryCapacity} mAh
+                </dd>
+              </div>
+            </dl>
           </div>
+
+          <span className="mx-auto block h-[3px] w-16 rounded-full bg-white/25 sm:w-20" aria-hidden="true" />
         </div>
       </div>
     </div>

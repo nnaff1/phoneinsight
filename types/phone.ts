@@ -1,7 +1,6 @@
 export interface PhoneFinish {
   name: string;
   hex: string;
-  image?: string;
 }
 
 export interface SpecCategory {
@@ -17,12 +16,11 @@ export interface SpecCategory {
 export interface Phone {
   id: string;
   name: string;
-  brand: 'Apple' | 'Samsung' | 'Google' | 'OnePlus' | 'Xiaomi' | 'Aura' | 'Sony';
+  brand: 'Apple' | 'Samsung' | 'Google' | 'OnePlus' | 'Xiaomi' | 'Sony';
   tagline: string;
   releaseDate: string;
   releaseYear: number;
   price: number; // in USD
-  priceFormatted: string;
   statusTag?: 'ARCHIVE' | 'VINTAGE' | 'PRISTINE' | 'FLAGSHIP' | 'EDITORIAL PICK';
   condition?: 'Pristine (New)' | 'Archive - Flawless' | 'Vintage - Excellent';
   
@@ -60,13 +58,7 @@ export interface Phone {
   specialFeature: string; // "Galaxy AI / Titanium Armor"
   
   finishes: PhoneFinish[];
-  images: {
-    hero: string;
-    isometric?: string;
-    back?: string;
-    screen?: string;
-  };
-  
+
   // Detailed technical breakdown
   technicalData: SpecCategory[];
 }
