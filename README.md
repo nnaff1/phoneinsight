@@ -7,7 +7,7 @@ A Next.js App Router site for browsing curated smartphone specifications and com
 | Route | View |
 | --- | --- |
 | `/` | Spotlight (featured device + trending grid); supports `?a=&b=` to deep-link the quick-compare pair |
-| `/catalog` | Searchable, filterable catalog |
+| `/catalog` | Filterable catalog; `brand`, `price` (`under-800`, `800-1100`, `over-1100`), `ram` (`8gb`, `12gb-plus`), `sort` (`latest`, `price-asc`, `price-desc`), and `page` are synced to the URL |
 | `/compare?a=<id>&b=<id>` | Head-to-head Arena |
 | `/edit` | The Edit — curated collection with filters |
 | `/phones/<id>` | Device detail with full technical breakdown (statically generated) |

@@ -5,6 +5,15 @@ import { useCallback } from 'react';
 
 const LAST_PATH_KEY = 'techdb:last-path';
 
+/** Remembers a path (optionally with its query string) for the in-page Back buttons. */
+export function rememberPath(path: string) {
+  try {
+    sessionStorage.setItem(LAST_PATH_KEY, path);
+  } catch {
+    // Ignore storage failures.
+  }
+}
+
 /**
  * Thin wrapper around the App Router for in-app navigation.
  * `push` remembers the previous path so the in-page Back buttons can return
