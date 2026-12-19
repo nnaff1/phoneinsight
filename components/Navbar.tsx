@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { Search, ArrowLeftRight, X, ChevronRight } from 'lucide-react';
 import { PHONES } from '../data/phones';
@@ -87,11 +87,48 @@ function searchPhones(query: string): Phone[] {
   return matches.sort((a, b) => score(a) - score(b) || a.name.localeCompare(b.name));
 }
 
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/** Bolds every query term inside a snippet without altering the surrounding markup. */
+function HighlightText({ text, terms }: { text: string; terms: string[] }) {
+  if (terms.length === 0) return <>{text}</>;
+
+  const sortedTerms = [...terms].sort((a, b) => b.length - a.length);
+  const pattern = new RegExp(`(${sortedTerms.map(escapeRegExp).join('|')})`, 'gi');
+  const lowerTerms = new Set(sortedTerms.map((term) => term.toLowerCase()));
+
+  return (
+    <>
+      {text.split(pattern).map((part, index) =>
+        lowerTerms.has(part.toLowerCase()) ? (
+          <mark
+            key={index}
+            className="rounded-[2px] bg-emerald-100 px-0.5 text-emerald-950"
+          >
+            {part}
+          </mark>
+        ) : (
+          <React.Fragment key={index}>{part}</React.Fragment>
+        )
+      )}
+    </>
+  );
+}
+
 export function Navbar({ activeTab, onSelectTab, compareCount = 0, onOpenCompare }: NavbarProps) {
   const { push } = useAppNavigate();
   const [searchQuery, setSearchQuery] = useState('');
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(-1);
+  // Serve the neutral '/' hint during SSR, then the platform shortcut on the client.
+  const shortcutLabel = useSyncExternalStore(
+    () => () => {},
+    () => (/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘K' : 'Ctrl K'),
+    () => '/'
+  );
   const searchInputRef = useRef<HTMLInputElement>(null);
   const mobileSearchInputRef = useRef<HTMLInputElement>(null);
   const mobileSearchToggleRef = useRef<HTMLButtonElement>(null);
@@ -99,26 +136,33 @@ export function Navbar({ activeTab, onSelectTab, compareCount = 0, onOpenCompare
   const mobileSearchRef = useRef<HTMLDivElement>(null);
 
   const searchResults = searchPhones(searchQuery);
+  const searchTerms = searchQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const showResults = isSearchOpen && searchQuery.trim().length > 0;
 
   const resetSearchUi = () => {
     setIsSearchOpen(false);
     setIsMobileSearchOpen(false);
     setSearchQuery('');
+    setActiveIndex(-1);
   };
 
-  // Hotkey '/' to focus search.
+  // '/' and Cmd/Ctrl+K focus the search input from anywhere on the page.
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key !== '/') return;
+      const isCommandK = (e.metaKey || e.ctrlKey) && !e.shiftKey && e.key.toLowerCase() === 'k';
+      const isSlash = !e.metaKey && !e.ctrlKey && !e.altKey && e.key === '/';
 
-      const target = e.target as HTMLElement | null;
-      const isTyping =
-        target?.tagName === 'INPUT' ||
-        target?.tagName === 'TEXTAREA' ||
-        target?.tagName === 'SELECT' ||
-        target?.isContentEditable;
-      if (isTyping) return;
+      if (!isCommandK && !isSlash) return;
+
+      if (isSlash) {
+        const target = e.target as HTMLElement | null;
+        const isTyping =
+          target?.tagName === 'INPUT' ||
+          target?.tagName === 'TEXTAREA' ||
+          target?.tagName === 'SELECT' ||
+          target?.isContentEditable;
+        if (isTyping) return;
+      }
 
       e.preventDefault();
       const isDesktop = window.matchMedia('(min-width: 640px)').matches;
@@ -144,6 +188,7 @@ export function Navbar({ activeTab, onSelectTab, compareCount = 0, onOpenCompare
           e.preventDefault();
           setIsMobileSearchOpen(false);
           setIsSearchOpen(false);
+          setActiveIndex(-1);
           mobileSearchInputRef.current?.blur();
           mobileSearchToggleRef.current?.focus();
           return;
@@ -151,6 +196,7 @@ export function Navbar({ activeTab, onSelectTab, compareCount = 0, onOpenCompare
         if (showResults) {
           e.preventDefault();
           setIsSearchOpen(false);
+          setActiveIndex(-1);
           searchInputRef.current?.focus();
           return;
         }
@@ -197,11 +243,26 @@ export function Navbar({ activeTab, onSelectTab, compareCount = 0, onOpenCompare
       const target = e.target as Node;
       if (desktopSearchRef.current?.contains(target)) return;
       if (mobileSearchRef.current?.contains(target)) return;
+      if (mobileSearchToggleRef.current?.contains(target)) return;
       setIsSearchOpen(false);
+      if (isMobileSearchOpen) {
+        setIsMobileSearchOpen(false);
+        mobileSearchInputRef.current?.blur();
+      }
+      setActiveIndex(-1);
     };
     document.addEventListener('mousedown', handlePointerDown);
     return () => document.removeEventListener('mousedown', handlePointerDown);
-  }, []);
+  }, [isMobileSearchOpen]);
+
+  // Keep the highlighted option visible while arrowing through long result lists.
+  useEffect(() => {
+    if (!showResults || activeIndex < 0) return;
+    const panelId = isMobileSearchOpen ? 'mobile-search-results' : 'desktop-search-results';
+    document
+      .getElementById(`${panelId}-option-${activeIndex}`)
+      ?.scrollIntoView({ block: 'nearest' });
+  }, [activeIndex, isMobileSearchOpen, showResults]);
 
   const resultsPanel = (panelId: string) => (
     <div
@@ -226,44 +287,107 @@ export function Navbar({ activeTab, onSelectTab, compareCount = 0, onOpenCompare
           </p>
         </div>
       ) : (
-        <div className="max-h-80 overflow-y-auto divide-y divide-neutral-100">
-          {searchResults.map((phone) => (
-            <Link
-              key={phone.id}
-              href={`/phones/${phone.id}`}
-              onClick={resetSearchUi}
-              className="w-full text-left px-3.5 py-3 hover:bg-neutral-50 focus-visible:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-neutral-900 flex items-center justify-between transition-colors group"
-            >
-              <div className="min-w-0">
-                <div className="flex items-center gap-2">
-                  <span className="font-semibold text-[13px] text-neutral-900 group-hover:text-emerald-700 transition-colors truncate">
-                    {phone.name}
-                  </span>
-                  <span className="text-[10px] font-mono uppercase tracking-wider bg-neutral-100 text-neutral-500 px-1.5 py-0.5 rounded shrink-0">
-                    {phone.brand}
-                  </span>
+        <div
+          id={`${panelId}-listbox`}
+          role="listbox"
+          aria-label="Device results"
+          className="max-h-80 overflow-y-auto divide-y divide-neutral-100"
+        >
+          {searchResults.map((phone, index) => {
+            const isActive = index === activeIndex;
+            const subline = `${phone.chipset} · ${phone.cameraMegapixels} MP · ${phone.batteryCapacity} mAh`;
+
+            return (
+              <Link
+                key={phone.id}
+                id={`${panelId}-option-${index}`}
+                role="option"
+                aria-selected={isActive}
+                href={`/phones/${phone.id}`}
+                onClick={resetSearchUi}
+                onMouseEnter={() => setActiveIndex(index)}
+                className={`relative flex w-full items-center justify-between px-3.5 py-3 text-left transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-neutral-900 ${
+                  isActive
+                    ? 'bg-neutral-50 before:absolute before:inset-y-2 before:left-0 before:w-[2px] before:rounded-full before:bg-emerald-600'
+                    : 'hover:bg-neutral-50/70'
+                }`}
+              >
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2">
+                    <span
+                      className={`truncate text-[13px] font-semibold transition-colors ${
+                        isActive ? 'text-emerald-700' : 'text-neutral-900 group-hover:text-emerald-700'
+                      }`}
+                    >
+                      <HighlightText text={phone.name} terms={searchTerms} />
+                    </span>
+                    <span className="shrink-0 rounded bg-neutral-100 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-neutral-500">
+                      <HighlightText text={phone.brand} terms={searchTerms} />
+                    </span>
+                  </div>
+                  <p className="mt-0.5 line-clamp-1 text-[11px] text-neutral-500">
+                    <HighlightText text={subline} terms={searchTerms} />
+                  </p>
                 </div>
-                <p className="text-[11px] text-neutral-500 line-clamp-1 mt-0.5">
-                  {phone.chipset} · {phone.cameraMegapixels} MP · {phone.batteryCapacity} mAh
-                </p>
-              </div>
-              <div className="flex items-center gap-2 shrink-0 pl-2">
-                <span className="text-xs font-medium tabular-nums text-neutral-700">{formatPrice(phone.price)}</span>
-                <ChevronRight className="w-4 h-4 text-neutral-400 group-hover:translate-x-0.5 group-hover:text-neutral-700 transition-transform" aria-hidden="true" />
-              </div>
-            </Link>
-          ))}
+                <div className="flex shrink-0 items-center gap-2 pl-2">
+                  <span className="text-xs font-medium tabular-nums text-neutral-700">
+                    {formatPrice(phone.price)}
+                  </span>
+                  <ChevronRight
+                    className={`h-4 w-4 transition-transform ${
+                      isActive
+                        ? 'translate-x-0.5 text-emerald-700'
+                        : 'text-neutral-400 group-hover:translate-x-0.5 group-hover:text-neutral-700'
+                    }`}
+                    aria-hidden="true"
+                  />
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+      )}
+
+      {searchResults.length > 0 && (
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-neutral-100 bg-neutral-50/60 px-3.5 py-2 font-mono text-[9px] uppercase tracking-[0.12em] text-neutral-400">
+          <span className="inline-flex items-center gap-1.5">
+            <kbd className="rounded border border-neutral-200 bg-white px-1 py-0.5 text-[9px] text-neutral-500">↑</kbd>
+            <kbd className="rounded border border-neutral-200 bg-white px-1 py-0.5 text-[9px] text-neutral-500">↓</kbd>
+            Navigate
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <kbd className="rounded border border-neutral-200 bg-white px-1.5 py-0.5 text-[9px] text-neutral-500">↵</kbd>
+            Open
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <kbd className="rounded border border-neutral-200 bg-white px-1.5 py-0.5 text-[9px] text-neutral-500">Esc</kbd>
+            Close
+          </span>
         </div>
       )}
     </div>
   );
 
   const handleSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Enter' && searchResults.length > 0) {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      if (!showResults || searchResults.length === 0) return;
       e.preventDefault();
-      const first = searchResults[0];
+      setActiveIndex((current) => {
+        if (e.key === 'ArrowDown') {
+          return current < 0 || current >= searchResults.length - 1 ? 0 : current + 1;
+        }
+        return current <= 0 ? searchResults.length - 1 : current - 1;
+      });
+      return;
+    }
+
+    if (e.key === 'Enter' && showResults && searchResults.length > 0) {
+      e.preventDefault();
+      const target =
+        searchResults[activeIndex >= 0 && activeIndex < searchResults.length ? activeIndex : 0];
+      if (!target) return;
       resetSearchUi();
-      push(`/phones/${first.id}`);
+      push(`/phones/${target.id}`);
     }
   };
 
@@ -335,14 +459,22 @@ export function Navbar({ activeTab, onSelectTab, compareCount = 0, onOpenCompare
             <input
               ref={searchInputRef}
               type="search"
-              role="searchbox"
+              role="combobox"
               aria-label="Search devices, specs, or brands"
+              aria-autocomplete="list"
+              aria-expanded={showResults}
               aria-controls={showResults ? 'desktop-search-results' : undefined}
+              aria-activedescendant={
+                showResults && activeIndex >= 0 && activeIndex < searchResults.length
+                  ? `desktop-search-results-option-${activeIndex}`
+                  : undefined
+              }
               placeholder="Search devices, specs, or brands…"
               value={searchQuery}
               onChange={(e) => {
                 setSearchQuery(e.target.value);
                 setIsSearchOpen(true);
+                setActiveIndex(-1);
               }}
               onFocus={() => setIsSearchOpen(true)}
               onKeyDown={handleSearchKeyDown}
@@ -363,7 +495,7 @@ export function Navbar({ activeTab, onSelectTab, compareCount = 0, onOpenCompare
               </button>
             ) : (
               <span className="absolute right-2.5 font-mono text-[10px] text-neutral-400 border border-neutral-200 rounded px-1.5 py-0.5 bg-neutral-50">
-                /
+                {shortcutLabel}
               </span>
             )}
           </div>
@@ -424,13 +556,22 @@ export function Navbar({ activeTab, onSelectTab, compareCount = 0, onOpenCompare
             <input
               ref={mobileSearchInputRef}
               type="search"
+              role="combobox"
               aria-label="Search devices, specs, or brands"
+              aria-autocomplete="list"
+              aria-expanded={showResults}
               aria-controls={showResults ? 'mobile-search-results' : undefined}
+              aria-activedescendant={
+                showResults && activeIndex >= 0 && activeIndex < searchResults.length
+                  ? `mobile-search-results-option-${activeIndex}`
+                  : undefined
+              }
               placeholder="Search devices, specs, or brands…"
               value={searchQuery}
               onChange={(e) => {
                 setSearchQuery(e.target.value);
                 setIsSearchOpen(true);
+                setActiveIndex(-1);
               }}
               onFocus={() => setIsSearchOpen(true)}
               onKeyDown={handleSearchKeyDown}

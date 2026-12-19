@@ -34,6 +34,15 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
   const { queue, remove, clear } = useCompare();
   const { push } = useAppNavigate();
 
+  // The admin console is a private workspace: no public navbar, footer, or compare tray.
+  if (pathname.startsWith('/admin')) {
+    return (
+      <div className="min-h-screen text-neutral-900 font-sans selection:bg-emerald-700 selection:text-white">
+        {children}
+      </div>
+    );
+  }
+
   const activeTab = activeTabFor(pathname);
 
   const handleSelectTab = (tab: NavTab) => push(TAB_PATHS[tab]);

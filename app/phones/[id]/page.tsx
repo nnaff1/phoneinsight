@@ -18,6 +18,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = `${phone.name} — Full Specifications`;
   const description = `${phone.name}: ${phone.chipset}, ${phone.displaySize} ${phone.displayType} ${phone.displayRefresh}, ${phone.cameraMainSensor}, ${phone.batteryCapacity} mAh. Full technical breakdown.`;
 
+  const ogImage = `/phones/${phone.id}/og`;
+
   return {
     title,
     description,
@@ -26,11 +28,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: 'article',
       title: `${title} · TechDB`,
       description,
+      images: [{ url: ogImage, width: 1200, height: 630, alt: `${phone.name} specifications on TechDB` }],
     },
     twitter: {
       card: 'summary_large_image',
       title: `${title} · TechDB`,
       description,
+      images: [ogImage],
     },
   };
 }

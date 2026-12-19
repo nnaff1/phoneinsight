@@ -1,0 +1,25 @@
+// Platform reference data for the catalog seeder.
+// CPU/GPU strings follow publicly published launch specifications.
+export const CHIPSETS = {
+  'sd8g3-galaxy': ['Snapdragon 8 Gen 3 for Galaxy', '4 nm', '8-core (1x3.39GHz Cortex-X4 + 3x3.15GHz Cortex-A720 + 2x2.96GHz Cortex-A720 + 2x2.27GHz Cortex-A520)', 'Adreno 750', 'Custom 4nm TSMC flagship platform with a higher-clocked prime core, ray tracing, and an NPU tuned for on-device Galaxy AI.'],
+  sd8g3: ['Snapdragon 8 Gen 3', '4 nm', '8-core (1x3.3GHz Cortex-X4 + 3x3.15GHz Cortex-A720 + 2x2.96GHz Cortex-A720 + 2x2.27GHz Cortex-A520)', 'Adreno 750', 'Flagship 4nm Qualcomm platform with generative AI acceleration, hardware ray tracing, and LPDDR5X support.'],
+  'sd8g2-galaxy': ['Snapdragon 8 Gen 2 for Galaxy', '4 nm', '8-core (1x3.36GHz Cortex-X3 + 2x2.8GHz Cortex-A715 + 2x2.8GHz Cortex-A710 + 3x2.0GHz Cortex-A510)', 'Adreno 740', 'Custom-tuned 4nm flagship chipset with an overclocked prime core and Adreno 740 GPU for sustained performance.'],
+  sd8g2: ['Snapdragon 8 Gen 2', '4 nm', '8-core (1x3.2GHz Cortex-X3 + 2x2.8GHz Cortex-A715 + 2x2.8GHz Cortex-A710 + 3x2.0GHz Cortex-A510)', 'Adreno 740', 'Flagship 4nm Qualcomm platform with hardware ray tracing and AI-powered camera and connectivity features.'],
+  sd8pg1: ['Snapdragon 8+ Gen 1', '4 nm', '8-core (1x3.2GHz Cortex-X2 + 3x2.5GHz Cortex-A710 + 4x1.8GHz Cortex-A510)', 'Adreno 730', 'Mid-cycle TSMC 4nm refresh of the 8 Gen 1 with better sustained performance and efficiency.'],
+  sd8g1: ['Snapdragon 8 Gen 1', '4 nm', '8-core (1x3.0GHz Cortex-X2 + 3x2.5GHz Cortex-A710 + 4x1.8GHz Cortex-A510)', 'Adreno 730', '2022 flagship 4nm platform with triple ISP and 5G integration.'],
+  sd888: ['Snapdragon 888 5G', '5 nm', '8-core (1x2.84GHz Cortex-X1 + 3x2.4GHz Cortex-A78 + 4x1.8GHz Cortex-A55)', 'Adreno 660', '5nm flagship platform with integrated 5G and triple ISP.'],
+  exynos1480: ['Exynos 1480', '4 nm', '8-core (4x2.75GHz Cortex-A78 + 4x2.0GHz Cortex-A55)', 'Xclipse 530 (AMD RDNA)', 'Samsung 4nm mid-range platform with an AMD RDNA-based GPU and AI ISP.'],
+  sd7sg2: ['Snapdragon 7s Gen 2', '4 nm', '8-core (1x2.4GHz Cortex-A720 + 3x2.2GHz Cortex-A720 + 4x1.9GHz Cortex-A520)', 'Adreno 710', 'Efficient 4nm upper-midrange platform with strong ISP and AI features.'],
+  sd6g1: ['Snapdragon 6 Gen 1', '4 nm', '8-core (4x2.2GHz Cortex-A78 + 4x1.8GHz Cortex-A55)', 'Adreno 710', 'Efficient 4nm midrange platform with 5G and long battery life.'],
+  a17pro: ['Apple A17 Pro', '3 nm', '6-core (2x4.05GHz performance + 4x2.42GHz efficiency)', 'Apple 6-core GPU (hardware ray tracing)', 'First 3nm Apple silicon with 19-billion transistors, USB 3 and hardware ray tracing.'],
+  a16: ['Apple A16 Bionic', '4 nm', '6-core (2x3.46GHz performance + 4x2.02GHz efficiency)', 'Apple 5-core GPU', '4nm Apple silicon with 16-core Neural Engine and high-efficiency display/camera pipeline.'],
+  a15: ['Apple A15 Bionic', '5 nm', '6-core (2x3.23GHz performance + 4x1.82GHz efficiency)', 'Apple 5-core GPU', '5nm Apple silicon with 16-core Neural Engine and ProRes/ProMotion support.'],
+  a18pro: ['Apple A18 Pro', '3 nm', '6-core (2x4.05GHz performance + 4x2.42GHz efficiency)', 'Apple 6-core GPU (hardware ray tracing)', 'Second-generation 3nm Apple silicon with faster Neural Engine and advanced media engines.'],
+  a18: ['Apple A18', '3 nm', '6-core (2x4.04GHz performance + 4x2.2GHz efficiency)', 'Apple 5-core GPU', '3nm Apple silicon with 16-core Neural Engine and hardware ray tracing.'],
+  'tensor-g3': ['Google Tensor G3', '4 nm', '9-core (1x3.0GHz Cortex-X3 + 4x2.45GHz Cortex-A715 + 4x2.15GHz Cortex-A510)', 'Mali-G715 MP7', 'Google 4nm Tensor platform with Titan M2 security and improved on-device AI / camera pipelines.'],
+  'tensor-g4': ['Google Tensor G4', '4 nm', '8-core (1x3.1GHz Cortex-X4 + 3x2.6GHz Cortex-A720 + 4x1.92GHz Cortex-A520)', 'Mali-G715 MP7', 'Google 4nm Tensor platform tuned for Gemini Nano, faster app launch times and improved thermal efficiency.'],
+  'tensor-g2': ['Google Tensor G2', '5 nm', '8-core (2x2.85GHz Cortex-X1 + 2x2.35GHz Cortex-A78 + 4x1.8GHz Cortex-A55)', 'Mali-G710 MP7', 'Google 5nm Tensor platform with dedicated TPU for speech, photo and on-device machine learning.'],
+  d9000: ['MediaTek Dimensity 9000', '4 nm', '8-core (1x3.05GHz Cortex-X2 + 3x2.85GHz Cortex-A710 + 4x1.8GHz Cortex-A510)', 'Mali-G710 MC10', 'Flagship 4nm MediaTek platform with LPDDR5X and Bluetooth 5.3.'],
+  d9300p: ['MediaTek Dimensity 9300+', '4 nm', '8-core (1x3.4GHz Cortex-X4 + 3x2.85GHz Cortex-X4 + 4x2.0GHz Cortex-A720)', 'Immortalis-G720 MC12', 'All-big-core flagship 4nm MediaTek platform with generative AI acceleration.'],
+  sd8elite: ['Snapdragon 8 Elite', '3 nm', '8-core (2x4.32GHz Oryon + 6x3.53GHz Oryon)', 'Adreno 830', 'Flagship 3nm Qualcomm platform with custom Oryon CPU cores and a huge GPU/performance uplift.'],
+};

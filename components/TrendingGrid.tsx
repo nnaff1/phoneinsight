@@ -9,14 +9,15 @@ import { parseRefreshHz } from '../lib/specs';
 
 interface TrendingGridProps {
   phones: Phone[];
+  excludeId?: string;
   onViewAll: () => void;
   onToggleCompare: (phone: Phone) => void;
   compareIds: string[];
 }
 
-export function TrendingGrid({ phones, onViewAll, onToggleCompare, compareIds }: TrendingGridProps) {
-  // Show 4 trending flagships
-  const trendingList = phones.slice(1, 5);
+export function TrendingGrid({ phones, excludeId, onViewAll, onToggleCompare, compareIds }: TrendingGridProps) {
+  // Show 4 trending flagships, never repeating the device currently in the Spotlight hero.
+  const trendingList = phones.filter((phone) => phone.id !== excludeId).slice(0, 4);
 
   return (
     <section className="py-14 border-t border-neutral-200">
